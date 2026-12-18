@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RailReserve — Project Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 14mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Inter, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.44;
+      font-size: 9.8pt;
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+    }
+
+    .doc-wrapper {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 16mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .doc-wrapper {
+        max-width: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid #0b1d3a;
+      border-radius: 10px;
+      padding: 20mm 16mm;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 35%, #eff6ff 100%);
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #0b1d3a;
+      color: #fbbf24;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-title {
+      font-size: 28pt;
+      font-weight: 800;
+      color: #0b1d3a;
+      margin: 18px 0 8px 0;
+      line-height: 1.15;
+    }
+
+    .cover-title span {
+      color: #ea580c;
+    }
+
+    .cover-subtitle {
+      font-size: 13.5pt;
+      font-weight: 600;
+      color: #154bb3;
+      margin: 0 0 18px 0;
+    }
+
+    .cover-desc {
+      font-size: 10.5pt;
+      color: #334155;
+      max-width: 92%;
+      border-left: 4px solid #ea580c;
+      padding-left: 12px;
+      margin: 14px 0 24px 0;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .cover-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .cover-box h4 {
+      margin: 0 0 6px 0;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #154bb3;
+    }
+
+    .cover-box p {
+      margin: 3px 0;
+      font-size: 9.5pt;
+      color: #0f172a;
+    }
+
+    .cover-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+      font-size: 9pt;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Headings */
+    h1.section-title {
+      font-size: 17pt;
+      font-weight: 800;
+      color: #0b1d3a;
+      border-bottom: 3px solid #154bb3;
+      padding-bottom: 6px;
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      background: #0b1d3a;
+      color: #ffffff;
+      font-size: 11pt;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #154bb3;
+      margin: 16px 0 8px 0;
+      border-left: 3.5px solid #f97316;
+      padding-left: 8px;
+    }
+
+    h3 {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 12px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 11px 0;
+      font-size: 8.8pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #0b1d3a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Callouts & Code */
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #154bb3;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0 12px 0;
+      font-size: 9.5pt;
+    }
+
+    .callout-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 8.8pt;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.4pt;
+      line-height: 1.42;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0 14px 0;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 8pt;
+      font-weight: 700;
+      font-family: Consolas, monospace;
+    }
+    .b-get { background: #dcfce7; color: #166534; }
+    .b-post { background: #dbeafe; color: #1e40af; }
+    .b-put { background: #fef3c7; color: #92400e; }
+    .b-del { background: #fee2e2; color: #991b1b; }
+
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #cbd5e1;
+      padding: 5px 0;
+      font-size: 10pt;
+    }
+    .toc-row strong {
+      color: #0b1d3a;
+    }
+
+    .screen-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .screen-slot {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 14px;
+      text-align: center;
+      color: #64748b;
+      font-size: 8.8pt;
+      margin-top: 6px;
+    }
+
+    .print-bar {
+      background: #0b1d3a;
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10pt;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .print-btn {
+      background: #f97316;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar no-print">
+    <span><strong>RailReserve Project Documentation</strong> — Formatted for A4 Print / PDF (~30 Pages)</span>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="doc-wrapper">
+
+    <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+    <section class="cover-page">
+      <div>
+        <span class="cover-badge">Academic Full-Stack MERN Project Documentation</span>
+        <h1 class="cover-title">Rail<span>Reserve</span></h1>
+        <p class="cover-subtitle">Smart Indian Railway Ticket Booking &amp; Management Portal</p>
+        <p class="cover-desc">
+          A comprehensive full-stack web application built with MongoDB, Express.js, React.js, and Node.js (MERN)
+          for intercity Express, Superfast, Rajdhani, Shatabdi, Vande Bharat, and Suburban Local/MEMU/DEMU train
+          discovery, atomic seat allocation, PNR status verification, simulated live train tracking, and railway
+          operations administration.
+        </p>
+
+        <div class="cover-meta-grid">
+          <div class="cover-box">
+            <h4>Project Metadata</h4>
+            <p><strong>Project Title:</strong> RailReserve</p>
+            <p><strong>Tagline:</strong> Connecting Journeys, Simplifying Travel</p>
+            <p><strong>Architecture:</strong> MERN Stack (MVC + Service Layer)</p>
+            <p><strong>Version:</strong> 1.0.0</p>
+          </div>
+          <div class="cover-box">
+            <h4>Technology Summary</h4>
+            <p><strong>Frontend:</strong> React 18.3, Vite 7.3, Tailwind CSS 3.4</p>
+            <p><strong>Backend:</strong> Node.js, Express 4.21, JWT, bcryptjs</p>
+            <p><strong>Database:</strong> MongoDB &amp; Mongoose 8.9 ODM</p>
+            <p><strong>Dataset:</strong> 48 Stations, 34 Trains, 7 Categories</p>
+          </div>
+          <div class="cover-box">
+            <h4>Submitted By (Team Details)</h4>
+            <p><strong>Student / Team Lead:</strong> [Enter Name &amp; Roll No.]</p>
+            <p><strong>Member 2 (Backend &amp; DB):</strong> [Enter Name &amp; Roll No.]</p>
+            <p><strong>Member 3 (Frontend UI):</strong> [Enter Name &amp; Roll No.]</p>
+            <p><strong>Member 4 (QA &amp; Docs):</strong> [Enter Name &amp; Roll No.]</p>
+          </div>
+          <div class="cover-box">
+            <h4>Academic Supervision</h4>
+            <p><strong>Department:</strong> Computer Science &amp; Engineering</p>
+            <p><strong>Project Guide:</strong> [Enter Faculty Guide Name]</p>
+            <p><strong>Institution:</strong> [Enter College / University Name]</p>
+            <p><strong>Academic Year:</strong> 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span><strong>Disclaimer:</strong> Independent Academic Project — Not affiliated with IRCTC or Indian Railways.</span>
+        <span>Document Format: Standard 11-Section Technical Report</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: TABLE OF CONTENTS ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">TOC</span> Table of Contents</h1>
+      <p>
+        This technical documentation follows the standardized 11-section engineering specification for the
+        <strong>RailReserve</strong> web platform, covering system requirements, technical architecture,
+        entity-relationship modeling, MVC design, local installation, codebase organization, REST API contracts,
+        MongoDB schema policies, React UI architecture, application walkthroughs, and future roadmap.
+      </p>
+
+      <div style="margin-top: 14px;">
+        <div class="toc-row"><strong>1. Introduction</strong><span>Project Title, Problem Statement, Objectives &amp; Team Roles</span></div>
+        <div class="toc-row"><strong>2. System Requirements</strong><span>Hardware Specifications, OS, Browser &amp; Software Versions</span></div>
+        <div class="toc-row"><strong>3. Project Architecture</strong><span>Technical Architecture, ER Diagram, Key Features, Roles &amp; User Flows</span></div>
+        <div class="toc-row"><strong>4. MVC Pattern</strong><span>React View Layer, Express Controller Layer &amp; Mongoose Model Layer</span></div>
+        <div class="toc-row"><strong>5. Project Setup and Configuration</strong><span>Prerequisites, Installation, Environment Variables &amp; Database Seeding</span></div>
+        <div class="toc-row"><strong>6. Folder Structure</strong><span>Client (React/Vite) &amp; Server (Node/Express) Directory Organization</span></div>
+        <div class="toc-row"><strong>7. Backend Development</strong><span>REST API Endpoints, Request/Response Specs, Auth &amp; Atomic Seat Engine</span></div>
+        <div class="toc-row"><strong>8. Database Development</strong><span>MongoDB Configuration, Indexing Policies &amp; 8 Mongoose Schemas</span></div>
+        <div class="toc-row"><strong>9. Front-End Development</strong><span>Component Hierarchy, State Management, Axios Interceptors &amp; Routing</span></div>
+        <div class="toc-row"><strong>10. Screenshots &amp; Demo</strong><span>UI Screen Specifications, Printable E-Ticket, Live Demo &amp; Credentials</span></div>
+        <div class="toc-row"><strong>11. Future Enhancements</strong><span>Payment Gateway, Waitlist/RAC, Date-wise Inventory &amp; WebSockets</span></div>
+      </div>
+
+      <h2>Document Conventions</h2>
+      <table>
+        <thead>
+          <tr><th>Convention</th><th>Usage in This Document</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Monospace Text</code></td><td>File paths, environment variables, JSON keys, HTTP routes, and CLI commands.</td></tr>
+          <tr><td><span class="badge b-get">GET</span> <span class="badge b-post">POST</span> <span class="badge b-put">PUT</span> <span class="badge b-del">DELETE</span></td><td>HTTP request methods for RESTful endpoints exposed under <code>/api/*</code>.</td></tr>
+          <tr><td><strong>Academic Demo Notice</strong></td><td>Identifies simulated schedules, sample PNRs, and demonstration payment/refund workflows.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn">
+        <strong>Note on Scope &amp; Realism:</strong> All train numbers, corridors, station codes, fares, and coach classes
+        in RailReserve are modeled after real Indian Railways operations (such as Vande Bharat, Rajdhani, Shatabdi,
+        Duronto, Express, Passenger, MEMU, DEMU, and Suburban EMU locals) solely for educational demonstration.
+        The system does not connect to live IRCTC or CRIS production servers.
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SECTION 1 - INTRODUCTION ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">01</span> Introduction</h1>
+
+      <h2>1.1 Project Title &amp; Overview</h2>
+      <p>
+        <strong>Official Project Title:</strong> <em>RailReserve — Smart Indian Railway Ticket Booking and Management Portal</em>.
+      </p>
+      <p>
+        RailReserve is an end-to-end full-stack web application designed using the MERN stack (MongoDB, Express.js,
+        React.js, and Node.js) to modernize and unify railway passenger reservations and suburban timetable lookup.
+        Traditional railway portals frequently separate long-distance reserved ticketing from local/suburban commuter
+        timetables and administrative fleet operations. RailReserve consolidates these workflows into a single
+        responsive portal with role-based access control, atomic seat concurrency safety, and transparent fare
+        calculation.
+      </p>
+      <p>
+        The platform models <strong>48 major Indian Railways stations</strong> across Northern, Western, Central,
+        Southern, Eastern, South Central, North Central, East Coast, and South Western zones, operating
+        <strong>34 seeded trains</strong> spanning all seven railway categories: <em>Vande Bharat</em>,
+        <em>Superfast</em>, <em>Express</em>, <em>Passenger</em>, <em>MEMU</em>, <em>DEMU</em>, and <em>Local</em>.
+      </p>
+
+      <h2>1.2 Problem Statement &amp; Core Objectives</h2>
+      <p>
+        Building a reliable ticket reservation system requires solving three foundational software engineering challenges:
+      </p>
+      <ul>
+        <li>
+          <strong>Preventing Overselling Under Concurrency:</strong> Naive "read-check-write" seat checks suffer from
+          race conditions when two passengers attempt to reserve the last remaining seats simultaneously. RailReserve
+          solves this using MongoDB single-document atomic conditional updates (<code>findOneAndUpdate</code> with
+          <code>$elemMatch</code> and <code>$inc</code>) and compensating rollbacks.
+        </li>
+        <li>
+          <strong>Unified Multi-Category Train Discovery:</strong> Passengers travel across both reserved intercity
+          corridors (1A, 2A, 3A, SL, CC, 2S) and short-distance commuter networks (MEMU, DEMU, Suburban Local GN/2S).
+          RailReserve supports intermediate stop matching, day-of-week running filters, time-of-day slots, and dynamic
+          sorting in one interface.
+        </li>
+        <li>
+          <strong>Operational Transparency &amp; Self-Service:</strong> Passengers need instant 10-digit PNR enquiry,
+          printable electronic reservation slips, saved co-traveller profiles, concession previews, and one-click
+          cancellations, while administrators require real-time fleet CRUD, schedule status controls, user moderation,
+          and revenue analytics.
+        </li>
+      </ul>
+
+      <h2>1.3 Team Members &amp; Designated Roles</h2>
+      <p>
+        The table below defines the standard team structure and designated project responsibilities for the development,
+        testing, and documentation of RailReserve. Update the member names and academic identifiers prior to final
+        submission.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Role Title</th>
+            <th>Team Member Name</th>
+            <th>Roll / Reg. No.</th>
+            <th>Designated Project Responsibilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Project Lead &amp; Full-Stack Architect</strong></td>
+            <td>[Member 1 Name]</td>
+            <td>[Roll No.]</td>
+            <td>System architecture, MERN integration, Express server bootstrap, atomic seat allocation logic, and code review.</td>
+          </tr>
+          <tr>
+            <td><strong>Backend &amp; Database Engineer</strong></td>
+            <td>[Member 2 Name]</td>
+            <td>[Roll No.]</td>
+            <td>Mongoose schemas, indexing policies, JWT authentication, role middleware, REST API controllers, and sample data seeding.</td>
+          </tr>
+          <tr>
+            <td><strong>Frontend &amp; UI/UX Developer</strong></td>
+            <td>[Member 3 Name]</td>
+            <td>[Roll No.]</td>
+            <td>React 18 SPA, Tailwind CSS design system, responsive navigation, booking wizard, printable E-ticket, and Admin charts.</td>
+          </tr>
+          <tr>
+            <td><strong>QA, Testing &amp; Documentation Lead</strong></td>
+            <td>[Member 4 Name]</td>
+            <td>[Roll No.]</td>
+            <td>API validation testing, concurrency edge-case verification, user flow validation, and preparation of technical documentation.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 4: INTRODUCTION CONT. ==================== -->
+    <section>
+      <h2>1.4 Functional Scope &amp; Boundaries</h2>
+      <p>
+        RailReserve provides a complete lifecycle from passenger registration and train discovery to seat allocation,
+        electronic ticket issuance, PNR verification, cancellation/refund simulation, and administrative oversight.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Domain</th><th>Included Capabilities</th><th>Simulation / Academic Boundary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Passenger Search</strong></td>
+            <td>Origin-destination search with intermediate stop matching, date/day-of-week filter, category filter, time slot, fare cap, duration cap, and sorting.</td>
+            <td>Schedules and station halt timings are seeded academic datasets stored in MongoDB.</td>
+          </tr>
+          <tr>
+            <td><strong>Local &amp; Suburban</strong></td>
+            <td>Dedicated suburban/MEMU/DEMU timetable sorted chronologically with "Next Available Train" indicator and quick corridor chips.</td>
+            <td>Suburban frequencies (e.g., "Every 6 mins") represent simulated commuter timetables.</td>
+          </tr>
+          <tr>
+            <td><strong>Reservation &amp; Fares</strong></td>
+            <td>1–6 passengers per PNR, saved co-travellers, category concessions (Child, Senior Citizen, Student, Divyangjan), superfast surcharge, 5% AC GST, and atomic berth numbering.</td>
+            <td>Payment status is recorded in Demo Payment Mode (<code>PAID</code> / <code>REFUNDED</code>) without live bank gateway integration.</td>
+          </tr>
+          <tr>
+            <td><strong>PNR &amp; Live Status</strong></td>
+            <td>Public 10-digit PNR enquiry and simulated train running telemetry showing current station, next stop, and delay minutes.</td>
+            <td>Live running status is simulated via the <code>Schedule.liveStatus</code> subdocument managed by Admins.</td>
+          </tr>
+          <tr>
+            <td><strong>Administration</strong></td>
+            <td>KPI dashboard, SVG analytics charts, Train/Station CRUD, schedule delay toggle, user suspension, and booking search.</td>
+            <td>Admin accounts are restricted via JWT role authorization (<code>role === 'admin'</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Project Tagline &amp; Academic Integrity:</strong> Every public layout banner, footer, PNR view, live
+        status screen, and printable E-ticket explicitly identifies RailReserve as an academic demonstration portal so
+        users can clearly distinguish demonstration records from official Indian Railways services.
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: SECTION 2 - SYSTEM REQUIREMENTS ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">02</span> System Requirements</h1>
+
+      <h2>2.1 Hardware Requirements</h2>
+      <p>
+        RailReserve is lightweight and runs efficiently on standard student laptops during development as well as
+        entry-level cloud virtual machines in deployment.
+      </p>
+
+      <h3>A. Developer &amp; Local Host Machine</h3>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Minimum Specification</th><th>Recommended Specification</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Processor (CPU)</strong></td><td>Dual-Core 64-bit Processor (2.0 GHz, x64/ARM64)</td><td>Quad-Core Intel Core i5 / AMD Ryzen 5 (2.4 GHz+)</td></tr>
+          <tr><td><strong>Memory (RAM)</strong></td><td>4 GB RAM</td><td>8 GB or 16 GB RAM (for IDE + MongoDB + Vite HMR)</td></tr>
+          <tr><td><strong>Storage</strong></td><td>2 GB free disk space</td><td>10 GB SSD free space</td></tr>
+          <tr><td><strong>Display</strong></td><td>1280 &times; 720 resolution</td><td>1920 &times; 1080 Full HD resolution</td></tr>
+          <tr><td><strong>Network</strong></td><td>Loopback interface (<code>127.0.0.1</code>) for local dev</td><td>Broadband internet for npm package installation &amp; Google Fonts</td></tr>
+        </tbody>
+      </table>
+
+      <h3>B. Client End-User Device</h3>
+      <table>
+        <thead>
+          <tr><th>Device Type</th><th>Minimum Hardware</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Desktop / Laptop</strong></td><td>Any dual-core CPU, 2 GB RAM, 1024px+ viewport</td><td>Supports full desktop navigation and multi-column admin tables.</td></tr>
+          <tr><td><strong>Mobile / Tablet</strong></td><td>Modern smartphone with 2 GB RAM, 360px+ viewport</td><td>Includes dedicated sticky mobile bottom navigation bar (<code>MobileBottomNav</code>).</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2.2 Software Requirements</h2>
+      <p>
+        The application relies on verified open-source runtimes and npm packages declared in
+        <code>server/package.json</code> and <code>client/package.json</code>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Software / Layer</th><th>Required Version / Specification</th><th>Purpose in RailReserve</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Operating System</strong></td><td>Windows 10/11 (64-bit), macOS 12+, or Ubuntu 20.04+</td><td>Verified on Windows 11 with PowerShell and Node.js v26.14.0.</td></tr>
+          <tr><td><strong>Node.js Runtime</strong></td><td>Node.js v20.19+ / v22.12+ / v26.x (tested on <code>v26.14.0</code>)</td><td>Executes Express backend, Mongoose seeder, and Vite frontend bundler.</td></tr>
+          <tr><td><strong>Package Manager</strong></td><td>npm v10+ / v11+ (tested on <code>11.21.3</code>)</td><td>Installs server and client dependencies and executes npm scripts.</td></tr>
+          <tr><td><strong>Database Server</strong></td><td>MongoDB Community Server 7.0+ / 9.0 (tested on <code>9.0.9</code>)</td><td>Stores persistent collections on default port <code>27017</code> (<code>railreserve</code> DB).</td></tr>
+          <tr><td><strong>Web Browser</strong></td><td>Google Chrome 120+, Microsoft Edge 120+, Firefox 120+, Safari 17+</td><td>Renders React 18 SPA, SVG charts, and native print-to-PDF E-tickets.</td></tr>
+          <tr><td><strong>Code Editor (Optional)</strong></td><td>Visual Studio Code</td><td>Source editing, integrated terminal, and REST debugging.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 6: SYSTEM REQUIREMENTS CONT. ==================== -->
+    <section>
+      <h2>2.3 Exact Package Dependencies Matrix</h2>
+      <p>
+        The following exact dependency versions are locked in the workspace configuration files and verified for
+        compatibility.
+      </p>
+
+      <h3>Backend Dependencies (<code>server/package.json</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Package</th><th>Version</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>express</code></td><td><code>^4.21.2</code></td><td>HTTP server, modular routing, JSON body parsing, and error pipeline.</td></tr>
+          <tr><td><code>mongoose</code></td><td><code>^8.9.5</code></td><td>MongoDB Object Data Modeling (ODM), schema validation, and index management.</td></tr>
+          <tr><td><code>jsonwebtoken</code></td><td><code>^9.0.2</code></td><td>Stateless JWT token generation and verification for protected routes.</td></tr>
+          <tr><td><code>bcryptjs</code></td><td><code>^2.4.3</code></td><td>Password hashing (salted bcrypt, 10 rounds) and constant-time comparison.</td></tr>
+          <tr><td><code>helmet</code></td><td><code>^8.0.0</code></td><td>Sets defensive HTTP security headers on all API responses.</td></tr>
+          <tr><td><code>cors</code></td><td><code>^2.8.5</code></td><td>Configures Cross-Origin Resource Sharing for <code>CLIENT_URL</code>.</td></tr>
+          <tr><td><code>express-rate-limit</code></td><td><code>^7.5.0</code></td><td>Limits API traffic to 300 requests per 15-minute window per IP.</td></tr>
+          <tr><td><code>dotenv</code></td><td><code>^16.4.7</code></td><td>Loads environment configuration from <code>server/.env</code>.</td></tr>
+          <tr><td><code>morgan</code></td><td><code>^1.10.0</code></td><td>HTTP request logging in development mode.</td></tr>
+          <tr><td><code>nodemon</code> (dev)</td><td><code>^3.1.9</code></td><td>Automatic server reload on source file changes during development.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Frontend Dependencies (<code>client/package.json</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Package</th><th>Version</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>react</code> &amp; <code>react-dom</code></td><td><code>^18.3.1</code></td><td>Declarative UI rendering and component lifecycle management.</td></tr>
+          <tr><td><code>react-router-dom</code></td><td><code>^6.28.1</code></td><td>Client-side routing, nested layouts, URL query parameters, and route guards.</td></tr>
+          <tr><td><code>axios</code></td><td><code>^1.7.9</code></td><td>HTTP client with JWT Bearer request interceptor and 401 response handler.</td></tr>
+          <tr><td><code>lucide-react</code></td><td><code>^0.469.0</code></td><td>Consistent vector iconography across navigation, cards, tickets, and dashboards.</td></tr>
+          <tr><td><code>react-hot-toast</code></td><td><code>^2.5.1</code></td><td>Non-blocking toast notifications for booking confirmation, errors, and admin updates.</td></tr>
+          <tr><td><code>tailwindcss</code></td><td><code>^3.4.17</code></td><td>Utility-first responsive CSS framework with custom <code>navy</code>, <code>railway</code>, and <code>accent</code> palettes.</td></tr>
+          <tr><td><code>vite</code> &amp; <code>@vitejs/plugin-react</code></td><td><code>^7.3.8</code> / <code>^4.3.4</code></td><td>Fast ESM dev server with <code>/api</code> proxy and production bundle compiler.</td></tr>
+          <tr><td><code>rollup</code> (override)</td><td><code>npm:@rollup/wasm-node@^4.43.0</code></td><td>WebAssembly Rollup override ensuring builds succeed under Windows Application Control policies.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 7: SECTION 3 - PROJECT ARCHITECTURE ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">03</span> Project Architecture</h1>
+
+      <h2>3.1 Technical Architecture</h2>
+      <p>
+        RailReserve implements a clean <strong>Three-Tier Client-Server Architecture</strong> separating presentation,
+        business logic/security, and persistence. In development, Vite serves the React SPA on port <code>5173</code>
+        and proxies all <code>/api/*</code> calls to the Express REST API on port <code>5000</code>, eliminating CORS
+        friction while preserving strict origin controls in production.
+      </p>
+
+      <div class="diagram-box avoid-break">
+        <svg viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#154bb3" />
+            </marker>
+          </defs>
+          <!-- Tier 1: Client -->
+          <rect x="15" y="20" width="200" height="280" rx="10" fill="#eff6ff" stroke="#154bb3" stroke-width="2" />
+          <text x="115" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1d3a">TIER 1: CLIENT (PORT 5173)</text>
+          <rect x="30" y="60" width="170" height="42" rx="6" fill="#ffffff" stroke="#93c5fd" />
+          <text x="115" y="79" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">React 18 + Tailwind UI</text>
+          <text x="115" y="93" text-anchor="middle" font-size="9" fill="#475569">15 Pages &amp; Shared Components</text>
+
+          <rect x="30" y="116" width="170" height="42" rx="6" fill="#ffffff" stroke="#93c5fd" />
+          <text x="115" y="135" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">AuthContext &amp; Router v6</text>
+          <text x="115" y="149" text-anchor="middle" font-size="9" fill="#475569">ProtectedRoute (Customer / Admin)</text>
+
+          <rect x="30" y="172" width="170" height="42" rx="6" fill="#ffffff" stroke="#93c5fd" />
+          <text x="115" y="191" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Axios Client (api.js)</text>
+          <text x="115" y="205" text-anchor="middle" font-size="9" fill="#475569">Bearer JWT &amp; 401 Interceptor</text>
+
+          <rect x="30" y="228" width="170" height="52" rx="6" fill="#0b1d3a" />
+          <text x="115" y="250" text-anchor="middle" font-size="10" font-weight="bold" fill="#fbbf24">Vite Dev Proxy (/api)</text>
+          <text x="115" y="266" text-anchor="middle" font-size="9" fill="#e2e8f0">Forwards to localhost:5000</text>
+
+          <!-- Arrows Client -> Server -->
+          <line x1="215" y1="160" x2="262" y2="160" stroke="#154bb3" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="238" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#154bb3">JSON/JWT</text>
+
+          <!-- Tier 2: Server -->
+          <rect x="265" y="20" width="245" height="280" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+          <text x="387" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">TIER 2: API SERVER (PORT 5000)</text>
+          <rect x="280" y="60" width="215" height="44" rx="6" fill="#ffffff" stroke="#fdba74" />
+          <text x="387" y="79" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Security Middleware</text>
+          <text x="387" y="94" text-anchor="middle" font-size="9" fill="#475569">Helmet, CORS, RateLimit (300/15m)</text>
+
+          <rect x="280" y="114" width="215" height="44" rx="6" fill="#ffffff" stroke="#fdba74" />
+          <text x="387" y="133" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Auth &amp; Validation Guards</text>
+          <text x="387" y="148" text-anchor="middle" font-size="9" fill="#475569">protect(), authorizeRoles(), validateInput</text>
+
+          <rect x="280" y="168" width="215" height="54" rx="6" fill="#ffffff" stroke="#fdba74" />
+          <text x="387" y="187" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">6 Express Route Controllers</text>
+          <text x="387" y="202" text-anchor="middle" font-size="8.8" fill="#475569">Auth, Stations, Trains, Bookings,</text>
+          <text x="387" y="214" text-anchor="middle" font-size="8.8" fill="#475569">Notifications, Admin Analytics</text>
+
+          <rect x="280" y="232" width="215" height="52" rx="6" fill="#ea580c" />
+          <text x="387" y="253" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">Seat Allocation &amp; Fare Service</text>
+          <text x="387" y="269" text-anchor="middle" font-size="8.8" fill="#ffedd5">Atomic $elemMatch + $inc + GST/Concession</text>
+
+          <!-- Arrow Server -> DB -->
+          <line x1="510" y1="160" x2="557" y2="160" stroke="#154bb3" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="533" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#154bb3">Mongoose</text>
+
+          <!-- Tier 3: Database -->
+          <rect x="560" y="20" width="185" height="280" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="652" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">TIER 3: MONGODB</text>
+          <text x="652" y="60" text-anchor="middle" font-size="9" fill="#047857">127.0.0.1:27017 / railreserve</text>
+
+          <rect x="575" y="74" width="155" height="208" rx="6" fill="#ffffff" stroke="#6ee7b7" />
+          <text x="652" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">8 Collections</text>
+          <text x="652" y="116" text-anchor="middle" font-size="9.5" fill="#1e293b">1. users (Customers/Admins)</text>
+          <text x="652" y="136" text-anchor="middle" font-size="9.5" fill="#1e293b">2. stations (48 Stations)</text>
+          <text x="652" y="156" text-anchor="middle" font-size="9.5" fill="#1e293b">3. trains (34 Trains)</text>
+          <text x="652" y="176" text-anchor="middle" font-size="9.5" fill="#1e293b">4. coaches (Class Inventory)</text>
+          <text x="652" y="196" text-anchor="middle" font-size="9.5" fill="#1e293b">5. schedules (Live Demo)</text>
+          <text x="652" y="216" text-anchor="middle" font-size="9.5" fill="#1e293b">6. bookings (PNR Records)</text>
+          <text x="652" y="236" text-anchor="middle" font-size="9.5" fill="#1e293b">7. passengers (CNF/CAN)</text>
+          <text x="652" y="256" text-anchor="middle" font-size="9.5" fill="#1e293b">8. notifications (Alerts)</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.1: RailReserve High-Level Three-Tier Technical Architecture &amp; Data Flow</div>
+      </div>
+
+      <h3>End-to-End Request Lifecycle</h3>
+      <ol>
+        <li>The user interacts with a React page (e.g., searching trains or submitting a reservation form).</li>
+        <li>Axios attaches <code>Authorization: Bearer &lt;JWT&gt;</code> from <code>localStorage</code> and dispatches the request to <code>/api/*</code>.</li>
+        <li>Express applies <code>helmet</code>, <code>cors</code>, JSON parsing, and IP rate limiting, then routes to the target router.</li>
+        <li>Protected endpoints invoke <code>protect</code> (JWT validation + active user check) and optionally <code>authorizeRoles('admin')</code>.</li>
+        <li>The controller validates inputs, calls Mongoose models or <code>seatAllocationService</code>, and returns standardized JSON (<code>{ success, ... }</code>).</li>
+      </ol>
+    </section>
+
+    <!-- ==================== PAGE 8: ER DIAGRAM ==================== -->
+    <section class="page-break">
+      <h2>3.2 Entity-Relationship (ER) Diagram</h2>
+      <p>
+        RailReserve uses MongoDB with structured Mongoose references (<code>ObjectId</code>) combined with embedded
+        snapshots (<code>trainSnapshot</code>, <code>passengers</code> inside <code>Booking</code>) so historical
+        tickets remain immutable even if an administrator later edits a train's timetable or fare.
+      </p>
+
+      <div class="diagram-box avoid-break">
+        <svg viewBox="0 0 760 400" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- User -->
+          <rect x="20" y="20" width="165" height="115" rx="6" fill="#eff6ff" stroke="#154bb3" stroke-width="1.8" />
+          <rect x="20" y="20" width="165" height="24" rx="6" fill="#0b1d3a" />
+          <text x="102" y="36" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">USER</text>
+          <text x="28" y="58" font-size="9" fill="#0f172a">PK _id : ObjectId</text>
+          <text x="28" y="72" font-size="9" fill="#0f172a">UK email, mobile, name</text>
+          <text x="28" y="86" font-size="9" fill="#0f172a">role: customer | admin</text>
+          <text x="28" y="100" font-size="9" fill="#0f172a">status: active | suspended</text>
+          <text x="28" y="114" font-size="9" fill="#0f172a">savedPassengers[] (max 10)</text>
+
+          <!-- Notification -->
+          <rect x="20" y="210" width="165" height="95" rx="6" fill="#eff6ff" stroke="#154bb3" stroke-width="1.8" />
+          <rect x="20" y="210" width="165" height="24" rx="6" fill="#154bb3" />
+          <text x="102" y="226" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">NOTIFICATION</text>
+          <text x="28" y="248" font-size="9" fill="#0f172a">PK _id : ObjectId</text>
+          <text x="28" y="262" font-size="9" fill="#0f172a">FK userId -&gt; User._id</text>
+          <text x="28" y="276" font-size="9" fill="#0f172a">title, message, isRead</text>
+          <text x="28" y="290" font-size="9" fill="#0f172a">type: BOOKING|CANCEL|SYS</text>
+
+          <!-- Booking -->
+          <rect x="270" y="20" width="210" height="150" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+          <rect x="270" y="20" width="210" height="24" rx="6" fill="#ea580c" />
+          <text x="375" y="36" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">BOOKING</text>
+          <text x="278" y="58" font-size="9" fill="#0f172a">PK _id | UK bookingId, pnr</text>
+          <text x="278" y="72" font-size="9" fill="#0f172a">FK userId -&gt; User._id</text>
+          <text x="278" y="86" font-size="9" fill="#0f172a">FK trainId -&gt; Train._id</text>
+          <text x="278" y="100" font-size="9" fill="#0f172a">journeyDate, coachClass</text>
+          <text x="278" y="114" font-size="9" fill="#0f172a">fromStation, toStation</text>
+          <text x="278" y="128" font-size="9" fill="#0f172a">passengers[] (1..6 snapshots)</text>
+          <text x="278" y="142" font-size="9" fill="#0f172a">fareBreakdown, totalFare</text>
+          <text x="278" y="156" font-size="9" fill="#0f172a">bookingStatus: CNF | CANCELLED</text>
+
+          <!-- Passenger -->
+          <rect x="270" y="220" width="210" height="115" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <rect x="270" y="220" width="210" height="24" rx="6" fill="#c2410c" />
+          <text x="375" y="236" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">PASSENGER</text>
+          <text x="278" y="258" font-size="9" fill="#0f172a">PK _id : ObjectId</text>
+          <text x="278" y="272" font-size="9" fill="#0f172a">FK bookingId -&gt; Booking._id</text>
+          <text x="278" y="286" font-size="9" fill="#0f172a">FK userId -&gt; User._id</text>
+          <text x="278" y="300" font-size="9" fill="#0f172a">fullName, age, gender, category</text>
+          <text x="278" y="314" font-size="9" fill="#0f172a">seatNumber, berthType, currentStatus</text>
+
+          <!-- Train -->
+          <rect x="555" y="20" width="185" height="145" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <rect x="555" y="20" width="185" height="24" rx="6" fill="#065f46" />
+          <text x="647" y="36" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">TRAIN</text>
+          <text x="563" y="58" font-size="9" fill="#0f172a">PK _id | UK trainNumber</text>
+          <text x="563" y="72" font-size="9" fill="#0f172a">trainName, trainType (7)</text>
+          <text x="563" y="86" font-size="9" fill="#0f172a">source, destination (Station ref)</text>
+          <text x="563" y="100" font-size="9" fill="#0f172a">stations[] (ordered stops)</text>
+          <text x="563" y="114" font-size="9" fill="#0f172a">coaches[] (availableSeats, fare)</text>
+          <text x="563" y="128" font-size="9" fill="#0f172a">departureTime, arrivalTime</text>
+          <text x="563" y="142" font-size="9" fill="#0f172a">runningDays[], isLocal, timeSlot</text>
+
+          <!-- Station -->
+          <rect x="555" y="195" width="185" height="85" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="555" y="195" width="185" height="24" rx="6" fill="#047857" />
+          <text x="647" y="211" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">STATION</text>
+          <text x="563" y="233" font-size="9" fill="#0f172a">PK _id | UK stationCode (2..6)</text>
+          <text x="563" y="247" font-size="9" fill="#0f172a">stationName, city, state, zone</text>
+          <text x="563" y="261" font-size="9" fill="#0f172a">platforms, isSuburban : Boolean</text>
+
+          <!-- Coach & Schedule -->
+          <rect x="555" y="300" width="185" height="80" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="555" y="300" width="185" height="22" rx="6" fill="#059669" />
+          <text x="647" y="315" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">COACH &amp; SCHEDULE</text>
+          <text x="563" y="335" font-size="8.8" fill="#0f172a">Coach: FK train, coachClass, amenities</text>
+          <text x="563" y="350" font-size="8.8" fill="#0f172a">Schedule: UK FK train, stops[]</text>
+          <text x="563" y="365" font-size="8.8" fill="#0f172a">liveStatus: label, delay, currStation</text>
+
+          <!-- Relationships -->
+          <line x1="185" y1="75" x2="270" y2="75" stroke="#334155" stroke-width="1.6" />
+          <text x="227" y="68" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0b1d3a">1 : N</text>
+
+          <line x1="102" y1="135" x2="102" y2="210" stroke="#334155" stroke-width="1.6" />
+          <text x="118" y="175" font-size="8.5" font-weight="bold" fill="#0b1d3a">1 : N</text>
+
+          <line x1="375" y1="170" x2="375" y2="220" stroke="#334155" stroke-width="1.6" />
+          <text x="392" y="198" font-size="8.5" font-weight="bold" fill="#0b1d3a">1 : N</text>
+
+          <line x1="480" y1="86" x2="555" y2="86" stroke="#334155" stroke-width="1.6" />
+          <text x="517" y="79" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0b1d3a">N : 1</text>
+
+          <line x1="647" y1="165" x2="647" y2="195" stroke="#334155" stroke-width="1.6" />
+          <text x="665" y="183" font-size="8.5" font-weight="bold" fill="#0b1d3a">N : M</text>
+
+          <line x1="555" y1="145" x2="532" y2="145" stroke="#334155" stroke-width="1.4" />
+          <line x1="532" y1="145" x2="532" y2="340" stroke="#334155" stroke-width="1.4" />
+          <line x1="532" y1="340" x2="555" y2="340" stroke="#334155" stroke-width="1.4" />
+          <text x="520" y="250" font-size="8.5" font-weight="bold" fill="#0b1d3a" transform="rotate(-90 520 250)">1:1 Schedule / 1:N Coach</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.2: RailReserve Entity-Relationship Diagram Across 8 MongoDB Collections</div>
+      </div>
+
+      <h3>Relationship Summary</h3>
+      <table>
+        <thead>
+          <tr><th>Relationship</th><th>Cardinality</th><th>Implementation Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>User</code> &rarr; <code>Booking</code></td><td>One-to-Many (1:N)</td><td>Each booking stores <code>userId</code> referencing <code>User._id</code>; ownership is enforced on read/cancel.</td></tr>
+          <tr><td><code>Train</code> &rarr; <code>Booking</code></td><td>One-to-Many (1:N)</td><td><code>Booking.trainId</code> references <code>Train._id</code> alongside an immutable <code>trainSnapshot</code>.</td></tr>
+          <tr><td><code>Booking</code> &rarr; <code>Passenger</code></td><td>One-to-Many (1:N)</td><td>1–6 passenger records are inserted into <code>Passenger</code> and linked back via <code>passengerRef</code>.</td></tr>
+          <tr><td><code>Train</code> &harr; <code>Station</code></td><td>Many-to-Many (N:M)</td><td>Trains reference origin, destination, and ordered intermediate stops via <code>station</code> ObjectIds.</td></tr>
+          <tr><td><code>Train</code> &rarr; <code>Schedule</code></td><td>One-to-One (1:1)</td><td>Unique <code>train</code> reference holding running days, stop list, and simulated <code>liveStatus</code>.</td></tr>
+          <tr><td><code>Train</code> &rarr; <code>Coach</code></td><td>One-to-Many (1:N)</td><td>Detailed coach metadata &amp; amenities alongside fast embedded <code>Train.coaches[]</code> counters.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 9: KEY FEATURES & ROLES ==================== -->
+    <section class="page-break">
+      <h2>3.3 Key Functional Features</h2>
+      <table>
+        <thead>
+          <tr><th>Feature Module</th><th>Description of Implemented Capability</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Station Autocomplete &amp; Search</strong></td>
+            <td>Debounced <code>StationAutocomplete</code> searches 48 stations by name, code, or city. Train search supports intermediate stops in forward route order, running-day matching, category filtering, time slots, max fare, max duration, and sorting (earliest, shortest, lowest fare).</td>
+          </tr>
+          <tr>
+            <td><strong>Suburban / Local / MEMU / DEMU</strong></td>
+            <td>Dedicated <code>/local-trains</code> timetable filtering suburban corridors (Churchgate–Borivali, CSMT–Kalyan, Virar–Churchgate, Chennai Beach–Tambaram, New Delhi–Aligarh, Varanasi–Patna) with chronological sorting and Next Available Train highlighting.</td>
+          </tr>
+          <tr>
+            <td><strong>3-Step Booking &amp; Atomic Allocation</strong></td>
+            <td>Validates route order, prevents duplicate submissions within 2 minutes, atomically decrements seats via MongoDB <code>$elemMatch</code> + <code>$inc</code>, assigns coach-seat codes (e.g., <code>C1-12</code>, <code>B2-17</code>) and berth types (<code>LB/MB/UB/SL/SU</code> or <code>WS/MS/AS</code>), and computes concessions + 5% AC GST.</td>
+          </tr>
+          <tr>
+            <td><strong>E-Ticket &amp; One-Click Cancellation</strong></td>
+            <td>Generates a unique 10-digit PNR and <code>RR-YYYY-NNNNNN</code> booking ID, renders a print-optimized Electronic Reservation Slip (<code>@media print</code>), and supports cancellation with demonstration refund calculation and atomic seat restoration.</td>
+          </tr>
+          <tr>
+            <td><strong>PNR &amp; Live Status Enquiry</strong></td>
+            <td>Public PNR lookup (<code>/pnr-status</code>) and simulated live running telemetry (<code>/live-status</code>) displaying station-by-station progress timeline.</td>
+          </tr>
+          <tr>
+            <td><strong>Customer Self-Service Dashboard</strong></td>
+            <td>Tabbed portal for Upcoming Journeys, All Bookings, History, Cancelled Tickets, Saved Passengers (up to 10), Notifications (unread badges &amp; mark-read), Profile editing, and Password updates.</td>
+          </tr>
+          <tr>
+            <td><strong>Admin Operations &amp; Analytics</strong></td>
+            <td>Role-guarded dashboard with 6 KPIs, SVG category/booking/revenue charts, Train &amp; Station CRUD, live demo delay toggles, user suspension/activation, PNR search, and utilization reports.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3.4 Roles &amp; Responsibilities Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability / Action</th>
+            <th>Guest (Unauthenticated)</th>
+            <th>Customer (<code>role: 'customer'</code>)</th>
+            <th>Admin (<code>role: 'admin'</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Search Intercity &amp; Local Trains, View Schedules</td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
+          <tr><td>Check 10-Digit PNR Status &amp; Simulated Live Status</td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
+          <tr><td>Register, Login, Reset Password (Demo Token)</td><td>Allowed</td><td>Allowed</td><td>Allowed</td></tr>
+          <tr><td>Book Tickets, View Own E-Tickets, Cancel Own Bookings</td><td>Redirect to Login</td><td>Allowed (Owner Only)</td><td>Allowed</td></tr>
+          <tr><td>Manage Saved Passengers, Notifications &amp; Profile</td><td>Denied (401)</td><td>Allowed</td><td>Allowed</td></tr>
+          <tr><td>Create / Edit / Delete Trains &amp; Stations</td><td>Denied (401)</td><td>Denied (403)</td><td>Allowed</td></tr>
+          <tr><td>Toggle Schedule Live Demo Status (On Time / Delayed)</td><td>Denied (401)</td><td>Denied (403)</td><td>Allowed</td></tr>
+          <tr><td>View System KPIs, Reports, All Bookings &amp; Suspend Users</td><td>Denied (401)</td><td>Denied (403)</td><td>Allowed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 10-11: USER FLOW DIAGRAMS ==================== -->
+    <section class="page-break">
+      <h2>3.5 User Flow Diagrams</h2>
+      <p>
+        The following visual workflows illustrate the step-by-step navigation and system decisions for the three
+        primary user journeys in RailReserve: Passenger Ticket Booking, Ticket Cancellation &amp; PNR Tracking, and
+        Administrator Operations.
+      </p>
+
+      <div class="diagram-box avoid-break">
+        <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#0b1d3a" />
+            </marker>
+          </defs>
+          <!-- Row 1: Booking Flow -->
+          <text x="16" y="22" font-size="10.5" font-weight="bold" fill="#154bb3">A. PASSENGER TICKET BOOKING FLOW</text>
+
+          <rect x="16" y="36" width="105" height="50" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="68" y="57" text-anchor="middle" font-size="9" font-weight="bold">1. Home / Search</text>
+          <text x="68" y="71" text-anchor="middle" font-size="8" fill="#475569">From, To, Date, Cat</text>
+          <line x1="121" y1="61" x2="141" y2="61" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="143" y="36" width="105" height="50" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="195" y="57" text-anchor="middle" font-size="9" font-weight="bold">2. Select Train</text>
+          <text x="195" y="71" text-anchor="middle" font-size="8" fill="#475569">Check Coach &amp; Fare</text>
+          <line x1="248" y1="61" x2="268" y2="61" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="270" y="36" width="105" height="50" rx="6" fill="#fef3c7" stroke="#d97706" />
+          <text x="322" y="57" text-anchor="middle" font-size="9" font-weight="bold">3. Auth Guard</text>
+          <text x="322" y="71" text-anchor="middle" font-size="8" fill="#92400e">JWT Check / Login</text>
+          <line x1="375" y1="61" x2="395" y2="61" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="397" y="36" width="112" height="50" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="453" y="57" text-anchor="middle" font-size="9" font-weight="bold">4. Pax &amp; Route</text>
+          <text x="453" y="71" text-anchor="middle" font-size="8" fill="#475569">1–6 Pax + Saved Fill</text>
+          <line x1="509" y1="61" x2="529" y2="61" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="531" y="36" width="105" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" />
+          <text x="583" y="57" text-anchor="middle" font-size="9" font-weight="bold">5. Atomic Reserve</text>
+          <text x="583" y="71" text-anchor="middle" font-size="8" fill="#9a3412">$elemMatch + $inc</text>
+          <line x1="636" y1="61" x2="656" y2="61" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="658" y="36" width="88" height="50" rx="6" fill="#ecfdf5" stroke="#059669" />
+          <text x="702" y="57" text-anchor="middle" font-size="9" font-weight="bold">6. E-Ticket</text>
+          <text x="702" y="71" text-anchor="middle" font-size="8" fill="#065f46">PNR + Print PDF</text>
+
+          <!-- Row 2: Cancellation & PNR Flow -->
+          <text x="16" y="128" font-size="10.5" font-weight="bold" fill="#ea580c">B. CANCELLATION &amp; PNR ENQUIRY FLOW</text>
+
+          <rect x="16" y="142" width="130" height="50" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="81" y="163" text-anchor="middle" font-size="9" font-weight="bold">Dashboard / Ticket</text>
+          <text x="81" y="177" text-anchor="middle" font-size="8" fill="#475569">Select CONFIRMED PNR</text>
+          <line x1="146" y1="167" x2="176" y2="167" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="178" y="142" width="130" height="50" rx="6" fill="#fee2e2" stroke="#dc2626" />
+          <text x="243" y="163" text-anchor="middle" font-size="9" font-weight="bold">Confirm Cancel</text>
+          <text x="243" y="177" text-anchor="middle" font-size="8" fill="#991b1b">Owner &amp; Status Check</text>
+          <line x1="308" y1="167" x2="338" y2="167" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="340" y="142" width="135" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" />
+          <text x="407" y="163" text-anchor="middle" font-size="9" font-weight="bold">Restore Seats</text>
+          <text x="407" y="177" text-anchor="middle" font-size="8" fill="#9a3412">Status=CAN, Refund Calc</text>
+          <line x1="475" y1="167" x2="505" y2="167" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="507" y="142" width="110" height="50" rx="6" fill="#ecfdf5" stroke="#059669" />
+          <text x="562" y="163" text-anchor="middle" font-size="9" font-weight="bold">Notification</text>
+          <text x="562" y="177" text-anchor="middle" font-size="8" fill="#065f46">Refund Alert Logged</text>
+          <line x1="617" y1="167" x2="642" y2="167" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="644" y="142" width="102" height="50" rx="6" fill="#f1f5f9" stroke="#475569" />
+          <text x="695" y="163" text-anchor="middle" font-size="9" font-weight="bold">PNR Enquiry</text>
+          <text x="695" y="177" text-anchor="middle" font-size="8" fill="#334155">Reflects CAN Status</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.3: Passenger Booking and Cancellation/PNR User Flows</div>
+      </div>
+
+      <div class="diagram-box avoid-break">
+        <svg viewBox="0 0 760 115" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="16" y="22" font-size="10.5" font-weight="bold" fill="#065f46">C. RAILWAY ADMINISTRATOR OPERATIONS FLOW</text>
+
+          <rect x="16" y="38" width="125" height="52" rx="6" fill="#0b1d3a" />
+          <text x="78" y="59" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">Admin Sign In</text>
+          <text x="78" y="74" text-anchor="middle" font-size="8" fill="#fbbf24">role === 'admin'</text>
+          <line x1="141" y1="64" x2="168" y2="64" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="170" y="38" width="130" height="52" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="235" y="59" text-anchor="middle" font-size="9" font-weight="bold">Overview &amp; KPIs</text>
+          <text x="235" y="74" text-anchor="middle" font-size="8" fill="#475569">Charts &amp; Revenue</text>
+          <line x1="300" y1="64" x2="327" y2="64" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="329" y="38" width="130" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" />
+          <text x="394" y="59" text-anchor="middle" font-size="9" font-weight="bold">Fleet &amp; Stations</text>
+          <text x="394" y="74" text-anchor="middle" font-size="8" fill="#9a3412">Add / Edit / Delete</text>
+          <line x1="459" y1="64" x2="486" y2="64" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="488" y="38" width="125" height="52" rx="6" fill="#fef3c7" stroke="#d97706" />
+          <text x="550" y="59" text-anchor="middle" font-size="9" font-weight="bold">Live Schedule</text>
+          <text x="550" y="74" text-anchor="middle" font-size="8" fill="#92400e">On Time / Delayed</text>
+          <line x1="613" y1="64" x2="638" y2="64" stroke="#0b1d3a" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="640" y="38" width="106" height="52" rx="6" fill="#ecfdf5" stroke="#059669" />
+          <text x="693" y="59" text-anchor="middle" font-size="9" font-weight="bold">Users &amp; Audit</text>
+          <text x="693" y="74" text-anchor="middle" font-size="8" fill="#065f46">Suspend &amp; Reports</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.4: Administrator Management Flow</div>
+      </div>
+
+      <h3>Navigation Walkthrough Summary</h3>
+      <ul>
+        <li><strong>Immediate Discovery:</strong> Visitors land on <code>HomePage</code>, select stations via <code>StationAutocomplete</code>, and jump directly to filtered results on <code>/search</code> or <code>/local-trains</code>.</li>
+        <li><strong>Deferred Authentication:</strong> Browsing, schedule inspection, PNR enquiry, and live demo status require zero login; authentication is enforced only when entering <code>/book/:trainId</code>, <code>/tickets/:id</code>, <code>/dashboard</code>, or <code>/admin</code>, preserving the intended redirect route in React Router location state.</li>
+      </ul>
+    </section>
+
+    <!-- ==================== PAGE 12-13: SECTION 4 - MVC PATTERN ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">04</span> MVC Pattern</h1>
+
+      <h2>4.1 Model-View-Controller Architecture in MERN</h2>
+      <p>
+        RailReserve adapts the classic <strong>Model-View-Controller (MVC)</strong> architectural pattern to a decoupled
+        MERN stack, augmented with a dedicated <strong>Service Layer</strong> (<code>seatAllocationService.js</code>)
+        for complex concurrency and fare calculation logic.
+      </p>
+
+      <div class="diagram-box avoid-break">
+        <svg viewBox="0 0 740 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="25" width="185" height="110" rx="8" fill="#eff6ff" stroke="#154bb3" stroke-width="2" />
+          <text x="112" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b1d3a">VIEW (React Client)</text>
+          <text x="112" y="68" text-anchor="middle" font-size="9" fill="#334155">Pages &amp; UI Components</text>
+          <text x="112" y="84" text-anchor="middle" font-size="9" fill="#334155">Tailwind CSS Styling</text>
+          <text x="112" y="100" text-anchor="middle" font-size="9" fill="#334155">AuthContext State</text>
+          <text x="112" y="116" text-anchor="middle" font-size="9" fill="#154bb3">client/src/pages/*</text>
+
+          <line x1="205" y1="65" x2="265" y2="65" stroke="#154bb3" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="235" y="57" text-anchor="middle" font-size="8.5" fill="#154bb3">HTTP/JSON</text>
+          <line x1="265" y1="95" x2="205" y2="95" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="235" y="110" text-anchor="middle" font-size="8.5" fill="#ea580c">Response</text>
+
+          <rect x="270" y="25" width="205" height="110" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+          <text x="372" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">CONTROLLER (Express)</text>
+          <text x="372" y="68" text-anchor="middle" font-size="9" fill="#334155">Routes + Middleware</text>
+          <text x="372" y="84" text-anchor="middle" font-size="9" fill="#334155">6 Domain Controllers</text>
+          <text x="372" y="100" text-anchor="middle" font-size="9" fill="#334155">Seat Allocation Service</text>
+          <text x="372" y="116" text-anchor="middle" font-size="9" fill="#ea580c">server/controllers/*</text>
+
+          <line x1="475" y1="65" x2="535" y2="65" stroke="#059669" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="505" y="57" text-anchor="middle" font-size="8.5" fill="#065f46">Query/Update</text>
+          <line x1="535" y1="95" x2="475" y2="95" stroke="#059669" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="505" y="110" text-anchor="middle" font-size="8.5" fill="#065f46">Documents</text>
+
+          <rect x="540" y="25" width="180" height="110" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="630" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">MODEL (Mongoose)</text>
+          <text x="630" y="68" text-anchor="middle" font-size="9" fill="#334155">8 MongoDB Schemas</text>
+          <text x="630" y="84" text-anchor="middle" font-size="9" fill="#334155">Pre-save Bcrypt Hooks</text>
+          <text x="630" y="100" text-anchor="middle" font-size="9" fill="#334155">Schema Validators &amp; Indexes</text>
+          <text x="630" y="116" text-anchor="middle" font-size="9" fill="#065f46">server/models/*</text>
+        </svg>
+        <div class="diagram-caption">Figure 4.1: Separation of Concerns Across View, Controller/Service, and Model Layers</div>
+      </div>
+
+      <h2>4.2 Frontend (View Layer — React)</h2>
+      <p>
+        The React 18 frontend acts strictly as the View layer. It contains no direct database logic and communicates
+        exclusively via the centralized Axios service (<code>client/src/services/api.js</code>). Key architectural
+        patterns include:
+      </p>
+      <ul>
+        <li><strong>Shared Layout Composition:</strong> <code>MainLayout.jsx</code> wraps all routes with a persistent <code>Navbar</code>, <code>Outlet</code>, <code>Footer</code>, and mobile-only <code>MobileBottomNav</code>.</li>
+        <li><strong>Context-Driven Auth State:</strong> <code>AuthContext.jsx</code> caches session tokens and user profiles, exposes <code>login</code>, <code>register</code>, <code>logout</code>, and <code>refreshProfile</code>, and synchronizes state on boot via <code>GET /api/auth/profile</code>.</li>
+        <li><strong>Client-Side Preview Parity:</strong> <code>trainHelpers.js</code> mirrors backend concession and GST rules in <code>previewFareBreakdown()</code> so passengers see exact totals before booking, while the backend independently recomputes authoritative fares.</li>
+      </ul>
+
+      <h2>4.3 Backend (Controller &amp; Service Layer — Node.js + Express)</h2>
+      <p>
+        Express routes map HTTP verbs and paths to domain-focused controllers in <code>server/controllers/</code>:
+      </p>
+      <ul>
+        <li><code>authController.js</code> — Account registration, bcrypt verification, JWT issuance, profile &amp; saved passenger CRUD, password change, and demo reset token generation.</li>
+        <li><code>stationController.js</code> — Public station search/autocomplete and admin station CRUD.</li>
+        <li><code>trainController.js</code> — Intercity search engine (intermediate stop indexing, time slots, fare/duration filters, sorting), local timetable lookup with Next Train indicator, live demo status, and admin train CRUD.</li>
+        <li><code>bookingController.js</code> — Duplicate booking detection, route-order verification, atomic booking creation, PNR enquiry, and atomic seat restoration upon cancellation.</li>
+        <li><code>notificationController.js</code> &amp; <code>adminController.js</code> — User alert feeds, KPI aggregation pipelines, reporting, and user status moderation.</li>
+      </ul>
+
+      <h2>4.4 Database (Model Layer — MongoDB &amp; Mongoose)</h2>
+      <p>
+        Eight Mongoose schemas in <code>server/models/</code> enforce field types, enumerations, numeric bounds,
+        regex validation (Indian 10-digit mobile numbers, email format), pre-save password hashing, and compound indexes.
+        MongoDB interactions use parameterized Mongoose queries and aggregation pipelines (<code>$match</code>,
+        <code>$group</code>, <code>$dateToString</code>, <code>$cond</code>) for admin reporting.
+      </p>
+    </section>
+
+    <!-- ==================== PAGE 14-15: SECTION 5 - PROJECT SETUP ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">05</span> Project Setup and Configuration</h1>
+
+      <h2>5.1 Prerequisites</h2>
+      <p>Before setting up RailReserve locally, ensure the following software is installed and accessible on your PATH:</p>
+      <ol>
+        <li><strong>Node.js (v20.19+ or v22+/v26+) &amp; npm:</strong> Verify using <code>node -v</code> and <code>npm -v</code>.</li>
+        <li><strong>MongoDB Community Server:</strong> Installed and running on <code>127.0.0.1:27017</code> (verify with <code>mongod --version</code> or <code>Test-NetConnection 127.0.0.1 -Port 27017</code>).</li>
+        <li><strong>Modern Web Browser:</strong> Chrome, Edge, or Firefox for viewing the portal and printing E-tickets.</li>
+      </ol>
+
+      <h2>5.2 Step-by-Step Installation Guide</h2>
+      <h3>Step 1: Obtain Project Source Code</h3>
+      <p>Extract <code>RailReserve-SourceCode.zip</code> or open the repository root directory <code>c:\RR</code>.</p>
+
+      <h3>Step 2: Configure Backend Environment Variables</h3>
+      <p>
+        Navigate to <code>server/</code>, copy <code>.env.example</code> to <code>.env</code> (if not already present),
+        and verify the values below:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Variable</th><th>Default Value</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>PORT</code></td><td><code>5000</code></td><td>Port on which the Express API server listens.</td></tr>
+          <tr><td><code>NODE_ENV</code></td><td><code>development</code></td><td>Enables Morgan HTTP request logging and stack traces on errors.</td></tr>
+          <tr><td><code>MONGO_URI</code></td><td><code>mongodb://127.0.0.1:27017/railreserve</code></td><td>MongoDB connection string for the RailReserve database.</td></tr>
+          <tr><td><code>JWT_SECRET</code></td><td><code>railreserve_academic_dev_secret_change_in_production_2026</code></td><td>HMAC secret used to sign and verify JWT access tokens.</td></tr>
+          <tr><td><code>JWT_EXPIRE</code></td><td><code>7d</code></td><td>Token expiration duration (7 days).</td></tr>
+          <tr><td><code>CLIENT_URL</code></td><td><code>http://localhost:5173</code></td><td>Allowed origin for CORS policy.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Step 3: Install Server &amp; Client Dependencies</h3>
+      <pre># Terminal 1 — Backend Setup
+cd c:\RR\server
+npm install
+
+# Terminal 2 — Frontend Setup
+cd c:\RR\client
+npm install</pre>
+
+      <div class="callout callout-warn">
+        <strong>Windows Application Control Note:</strong> On Windows systems where Application Control blocks native
+        <code>.node</code> addons inside <code>node_modules</code>, <code>client/package.json</code> includes an
+        <code>overrides</code> rule mapping <code>rollup</code> to <code>npm:@rollup/wasm-node@^4.43.0</code>. This
+        allows Vite builds and dev servers to run cleanly without native Rollup binaries.
+      </div>
+
+      <h2>5.3 Database Seeding &amp; Running the Application</h2>
+      <h3>Step 4: Seed Sample Indian Railways Data</h3>
+      <pre>cd c:\RR\server
+npm run seed</pre>
+      <p>
+        The seeder clears existing collections, calls <code>syncIndexes()</code> across all 8 models to eliminate any
+        legacy indexes, and inserts 3 users, 48 stations, 34 trains, coach records, 34 live schedules, 3 sample bookings,
+        and initial notifications.
+      </p>
+
+      <h3>Step 5: Start Both Servers &amp; Verify</h3>
+      <pre># Terminal 1 (Backend API on http://localhost:5000)
+cd c:\RR\server
+npm run dev
+
+# Terminal 2 (Frontend Vite SPA on http://localhost:5173)
+cd c:\RR\client
+npm run dev</pre>
+
+      <table>
+        <thead>
+          <tr><th>Account Type</th><th>Email</th><th>Password</th><th>Sample PNRs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Administrator</td><td><code>admin@railreserve.in</code></td><td><code>Admin@123</code></td><td rowspan="3"><code>4521897630</code> (Confirmed)<br /><code>8934120567</code> (Confirmed)<br /><code>6120943811</code> (Cancelled)</td></tr>
+          <tr><td>Customer 1</td><td><code>aarav@railreserve.in</code></td><td><code>Customer@123</code></td></tr>
+          <tr><td>Customer 2</td><td><code>priya@railreserve.in</code></td><td><code>Customer@123</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 16-17: SECTION 6 - FOLDER STRUCTURE ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">06</span> Folder Structure</h1>
+
+      <h2>6.1 Complete Workspace Tree</h2>
+      <pre>c:\RR\
+├── .gitignore
+├── README.md
+├── client/                                 # React + Vite + Tailwind Frontend
+│   ├── index.html                          # Entry HTML with Google Fonts (Inter, Plus Jakarta Sans)
+│   ├── package.json                        # Client deps + Rollup WASM override
+│   ├── postcss.config.js                   # Tailwind &amp; Autoprefixer PostCSS pipeline
+│   ├── tailwind.config.js                  # Custom navy, railway, and accent color theme
+│   ├── vite.config.js                      # Port 5173 &amp; /api -&gt; localhost:5000 proxy
+│   └── src/
+│       ├── main.jsx                        # ReactDOM root mount
+│       ├── App.jsx                         # BrowserRouter, Toaster &amp; Route definitions
+│       ├── index.css                       # Tailwind directives, gradients &amp; @media print rules
+│       ├── components/                     # Reusable UI building blocks (10 files)
+│       │   ├── admin/AdminCharts.jsx       # SVG CategoryBarChart, BookingSplitChart, DailyRevenueChart
+│       │   ├── EmptyState.jsx              # Empty results fallback card
+│       │   ├── Footer.jsx                  # Academic disclaimer &amp; quick links footer
+│       │   ├── MobileBottomNav.jsx         # Fixed 5-tab mobile bottom navigation
+│       │   ├── Navbar.jsx                  # Sticky header with role-aware links
+│       │   ├── ProtectedRoute.jsx          # JWT &amp; role-based route guard
+│       │   ├── SkeletonCard.jsx            # Loading shimmer placeholder
+│       │   ├── StationAutocomplete.jsx     # Debounced station search dropdown
+│       │   ├── TrainCard.jsx               # Search result card with class availability pills
+│       │   └── TrainImage.jsx              # Photo with inline SVG train illustration fallback
+│       ├── context/AuthContext.jsx         # Global authentication state &amp; session sync
+│       ├── layouts/MainLayout.jsx          # Shared Navbar + Outlet + Footer + MobileBottomNav
+│       ├── pages/                          # 15 route-level page components
+│       │   ├── HomePage.jsx
+│       │   ├── TrainSearchPage.jsx
+│       │   ├── TrainDetailsPage.jsx
+│       │   ├── TrainSchedulePage.jsx
+│       │   ├── LocalTrainsPage.jsx
+│       │   ├── PnrStatusPage.jsx
+│       │   ├── LiveStatusPage.jsx
+│       │   ├── BookingPage.jsx
+│       │   ├── TicketViewPage.jsx
+│       │   ├── CustomerDashboardPage.jsx
+│       │   ├── AdminDashboardPage.jsx
+│       │   ├── LoginPage.jsx
+│       │   ├── RegisterPage.jsx
+│       │   ├── ForgotPasswordPage.jsx
+│       │   └── NotFoundPage.jsx
+│       ├── services/api.js                 # Configured Axios instance &amp; interceptors
+│       └── utils/trainHelpers.js           # Category badges, formatters &amp; fare preview engine
+└── server/                                 # Node.js + Express + MongoDB Backend
+    ├── .env / .env.example                 # Environment variables
+    ├── package.json                        # Server dependencies &amp; scripts (start, dev, seed)
+    ├── server.js                           # Express app, security middleware &amp; error handlers
+    ├── config/db.js                        # Mongoose connection helper
+    ├── controllers/                        # Request handlers (6 files)
+    ├── middleware/                         # authMiddleware, validateMiddleware, errorMiddleware
+    ├── models/                             # Mongoose schemas (8 files)
+    ├── routes/                             # Express routers (6 files)
+    ├── services/seatAllocationService.js   # Atomic seat locking &amp; fare breakdown logic
+    └── utils/                              # generateToken.js, sampleData.js, seeder.js</pre>
+
+      <h2>6.2 Client &amp; Server Organization Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Directory</th><th>Responsibility</th><th>Key Design Benefit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>client/src/pages/</code></td><td>Top-level route screens</td><td>Keeps page-specific state and API fetching isolated per route.</td></tr>
+          <tr><td><code>client/src/components/</code></td><td>Stateless &amp; reusable UI widgets</td><td>Ensures uniform styling across Home, Search, Details, and Admin views.</td></tr>
+          <tr><td><code>client/src/context/</code></td><td>Global session provider</td><td>Avoids prop-drilling user, token, and <code>isAdmin</code> flags.</td></tr>
+          <tr><td><code>server/routes/</code> &amp; <code>controllers/</code></td><td>HTTP routing vs. business logic</td><td>Cleanly separates URL mapping from controller execution.</td></tr>
+          <tr><td><code>server/services/</code></td><td>Domain-critical concurrency logic</td><td>Isolates atomic MongoDB seat operations for easy unit verification.</td></tr>
+          <tr><td><code>server/middleware/</code></td><td>Cross-cutting request filters</td><td>Centralizes JWT verification, input checks, and Mongoose error formatting.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 18-22: SECTION 7 - BACKEND DEVELOPMENT ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">07</span> Backend Development</h1>
+
+      <h2>7.1 Server Bootstrap &amp; Security Practices</h2>
+      <p>
+        The backend entry point <code>server/server.js</code> configures a layered Express pipeline before mounting any
+        business routes:
+      </p>
+      <ul>
+        <li><strong>HTTP Security Headers:</strong> <code>helmet({ crossOriginResourcePolicy: false })</code> protects against XSS, clickjacking, and MIME sniffing.</li>
+        <li><strong>CORS Policy:</strong> Restricts cross-origin requests to <code>process.env.CLIENT_URL || 'http://localhost:5173'</code> with credentials enabled.</li>
+        <li><strong>Rate Limiting:</strong> <code>express-rate-limit</code> caps <code>/api</code> routes to <strong>300 requests per 15 minutes</strong> per IP address.</li>
+        <li><strong>Payload Cap &amp; Error Normalization:</strong> Body size is capped at <code>1mb</code>; <code>notFound</code> and <code>errorHandler</code> convert Mongoose <code>CastError</code> (400), duplicate key <code>11000</code> (409), and <code>ValidationError</code> (400) into structured JSON.</li>
+        <li><strong>Port Conflict Guard:</strong> Startup attaches an <code>error</code> listener for <code>EADDRINUSE</code> so occupied ports fail cleanly with diagnostic instructions.</li>
+      </ul>
+
+      <h2>7.2 Authentication &amp; Authorization Architecture</h2>
+      <p>
+        RailReserve uses stateless JSON Web Tokens (JWT) signed with <code>HS256</code> via <code>utils/generateToken.js</code>
+        containing payload <code>{ id: userId, role }</code> and expiry <code>7d</code>.
+      </p>
+      <ul>
+        <li><strong>Password Hashing:</strong> <code>UserSchema.pre('save')</code> hashes passwords using <code>bcryptjs</code> with 10 salt rounds whenever modified; password fields use <code>select: false</code> so hashes are never returned in queries.</li>
+        <li><strong>Route Protection (<code>protect</code>):</strong> Extracts <code>Bearer &lt;token&gt;</code>, verifies signature, fetches the live user record from MongoDB, and rejects suspended accounts with HTTP <code>403</code>.</li>
+        <li><strong>Role Authorization (<code>authorizeRoles(...roles)</code>):</strong> Verifies <code>req.user.role</code> against permitted roles (e.g., <code>'admin'</code>), returning HTTP <code>403</code> for unauthorized customers.</li>
+        <li><strong>Reset Token Security:</strong> <code>forgotPassword</code> generates 16 random bytes (hex), stores only its SHA-256 hash in <code>resetPasswordToken</code> with a 15-minute TTL, and returns the raw demo token for academic testing without SMTP.</li>
+      </ul>
+
+      <h2>7.3 Complete API Endpoints Reference</h2>
+      <h3>A. Health &amp; Authentication Routes (<code>/api/auth</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Method &amp; Endpoint</th><th>Access</th><th>Request Body / Params</th><th>Response Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/health</code></td>
+            <td>Public</td>
+            <td>None</td>
+            <td><code>200</code>: <code>{ success: true, service: 'RailReserve API', status: 'OK', timestamp }</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/auth/register</code></td>
+            <td>Public</td>
+            <td><code>{ name, email, mobile, password, confirmPassword }</code></td>
+            <td><code>201</code>: Creates customer, welcome notification, returns <code>{ token, user }</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/auth/login</code></td>
+            <td>Public</td>
+            <td><code>{ email, password }</code></td>
+            <td><code>200</code>: Verifies active status &amp; bcrypt hash, returns <code>{ token, user }</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/auth/forgot-password</code></td>
+            <td>Public</td>
+            <td><code>{ email }</code></td>
+            <td><code>200</code>: Stores SHA-256 token hash (15m TTL), returns <code>{ demoResetToken }</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/auth/reset-password</code></td>
+            <td>Public</td>
+            <td><code>{ token, newPassword }</code></td>
+            <td><code>200</code>: Validates token &amp; expiry, updates hashed password</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/auth/profile</code></td>
+            <td>Private</td>
+            <td>Bearer JWT</td>
+            <td><code>200</code>: Returns sanitized <code>user</code> with <code>savedPassengers</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-put">PUT</span> <code>/api/auth/profile</code></td>
+            <td>Private</td>
+            <td><code>{ name, mobile }</code></td>
+            <td><code>200</code>: Updates name and validated 10-digit Indian mobile number</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-put">PUT</span> <code>/api/auth/change-password</code></td>
+            <td>Private</td>
+            <td><code>{ currentPassword, newPassword }</code></td>
+            <td><code>200</code> / <code>401</code>: Verifies current password before saving new hash</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/auth/saved-passengers</code></td>
+            <td>Private</td>
+            <td><code>{ fullName, age, gender, passengerCategory }</code></td>
+            <td><code>201</code>: Appends saved traveller (max 10 per user)</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-del">DELETE</span> <code>/api/auth/saved-passengers/:passengerId</code></td>
+            <td>Private</td>
+            <td>Param: <code>passengerId</code></td>
+            <td><code>200</code>: Removes entry from <code>user.savedPassengers</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 19: API ENDPOINTS CONT. ==================== -->
+    <section class="page-break">
+      <h3>B. Station &amp; Train Routes (<code>/api/stations</code>, <code>/api/trains</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Method &amp; Endpoint</th><th>Access</th><th>Query / Body Parameters</th><th>Response Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/stations</code></td>
+            <td>Public</td>
+            <td>Query: <code>?q=</code>, <code>?suburban=true</code></td>
+            <td><code>200</code>: Up to 100 matching stations sorted alphabetically</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/stations</code></td>
+            <td>Admin</td>
+            <td><code>{ stationName, stationCode, city, state, zone, platforms, isSuburban }</code></td>
+            <td><code>201</code>: Creates station with uppercase code</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-put">PUT</span> <code>/api/stations/:id</code></td>
+            <td>Admin</td>
+            <td>Param: <code>id</code>; Body: editable station fields</td>
+            <td><code>200</code>: Updates station record with Mongoose validators</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-del">DELETE</span> <code>/api/stations/:id</code></td>
+            <td>Admin</td>
+            <td>Param: <code>id</code></td>
+            <td><code>200</code>: Deletes station by ObjectId</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/trains</code></td>
+            <td>Public</td>
+            <td>Query: <code>?category=</code>, <code>?isLocal=</code>, <code>?q=</code>, <code>?status=all</code></td>
+            <td><code>200</code>: Lists trains sorted by <code>departureTime</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/trains/search</code></td>
+            <td>Public</td>
+            <td><code>{ from, to, journeyDate, category, departureSlot, arrivalSlot, minFare, maxFare, maxDurationHours, sortBy }</code></td>
+            <td><code>200</code>: Matches direct &amp; intermediate stops in forward order, filters by weekday/time/fare, and sorts</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/trains/local</code></td>
+            <td>Public</td>
+            <td>Query: <code>?from=</code>, <code>?to=</code>, <code>?timeSlot=</code>, <code>?trainType=</code></td>
+            <td><code>200</code>: Chronological Local/MEMU/DEMU trains + <code>nextAvailableTrainId</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/trains/:id</code></td>
+            <td>Public</td>
+            <td>Param: MongoDB <code>_id</code> or <code>trainNumber</code></td>
+            <td><code>200</code>: Returns <code>{ train, schedule, coachRecords }</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/trains/live/:trainNumber</code></td>
+            <td>Public</td>
+            <td>Param: <code>trainNumber</code></td>
+            <td><code>200</code>: Returns train summary + simulated <code>liveStatus</code> &amp; disclaimer</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/trains</code></td>
+            <td>Admin</td>
+            <td><code>{ trainNumber, trainName, trainType, sourceCode, destinationCode, departureTime, arrivalTime, baseFare, ... }</code></td>
+            <td><code>201</code>: Creates train (rejects identical src/dst) and linked <code>Schedule</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-put">PUT</span> <code>/api/trains/:id</code></td>
+            <td>Admin</td>
+            <td>Editable fields (name, type, timings, fare, frequency, status)</td>
+            <td><code>200</code>: Recalculates duration, syncs stop times &amp; <code>Schedule</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-del">DELETE</span> <code>/api/trains/:id</code></td>
+            <td>Admin</td>
+            <td>Param: <code>id</code></td>
+            <td><code>200</code>: Deletes train and cascades delete to <code>Schedule</code> and <code>Coach</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>C. Booking, Notification &amp; Admin Routes</h3>
+      <table>
+        <thead>
+          <tr><th>Method &amp; Endpoint</th><th>Access</th><th>Parameters / Body</th><th>Response Summary</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/bookings/pnr/:pnr</code></td>
+            <td>Public</td>
+            <td>Param: 10-digit <code>pnr</code></td>
+            <td><code>200</code>: Returns <code>pnrDetails</code> (train, stations, passengers, fare, status)</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/bookings/my-bookings</code></td>
+            <td>Private</td>
+            <td>Bearer JWT</td>
+            <td><code>200</code>: Logged-in user's bookings sorted newest first</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-post">POST</span> <code>/api/bookings</code></td>
+            <td>Private</td>
+            <td><code>{ trainId, journeyDate, coachClass, fromCode, toCode, passengers[] }</code></td>
+            <td><code>201</code>: Atomic seat lock, PNR &amp; bookingId generation, Passenger docs, Notification</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/bookings/:id</code></td>
+            <td>Owner/Admin</td>
+            <td>Param: booking <code>_id</code></td>
+            <td><code>200</code> / <code>403</code>: Full booking &amp; train snapshot for E-ticket rendering</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-put">PUT</span> <code>/api/bookings/:id/cancel</code></td>
+            <td>Owner/Admin</td>
+            <td><code>{ reason }</code></td>
+            <td><code>200</code>: Marks <code>CANCELLED</code>, restores seats atomically, calculates refund</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/notifications</code></td>
+            <td>Private</td>
+            <td>Bearer JWT</td>
+            <td><code>200</code>: Latest 30 alerts + <code>unreadCount</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge b-put">PUT</span> <code>/api/notifications/read-all</code> / <code>:id/read</code></td>
+            <td>Private</td>
+            <td>Optional param: <code>id</code></td>
+            <td><code>200</code>: Marks one or all user notifications as read</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/admin/dashboard</code></td>
+            <td>Admin</td>
+            <td>Bearer Admin JWT</td>
+            <td><code>200</code>: Totals (users, trains, bookings, revenue), category breakdown, recent bookings</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> <code>/api/admin/reports</code></td>
+            <td>Admin</td>
+            <td>Bearer Admin JWT</td>
+            <td><code>200</code>: Daily (14d), monthly (12m), popular routes, and train occupancy %</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-get">GET</span> / <span class="badge b-put">PUT</span> <code>/api/admin/users</code>, <code>bookings</code>, <code>schedules</code></td>
+            <td>Admin</td>
+            <td>Search <code>?q=</code> / <code>?pnr=</code> / <code>{ status }</code> / <code>{ liveStatus }</code></td>
+            <td><code>200</code>: User moderation, global reservation audit, and schedule delay controls</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 20-21: SAMPLE PAYLOADS & SEAT ENGINE ==================== -->
+    <section class="page-break">
+      <h2>7.4 Sample Request &amp; Response Payloads</h2>
+      <h3>1. Train Search Request (<code>POST /api/trains/search</code>)</h3>
+      <pre>{
+  "from": "New Delhi (NDLS)",
+  "to": "Varanasi Junction (BSB)",
+  "journeyDate": "2026-12-20",
+  "category": "Vande Bharat",
+  "sortBy": "earliest"
+}</pre>
+
+      <h3>2. Create Booking Request &amp; Response (<code>POST /api/bookings</code>)</h3>
+      <pre>// Request Body
+{
+  "trainId": "67610a91c2b8f0012a4d8901",
+  "journeyDate": "2026-12-20",
+  "coachClass": "CC",
+  "fromCode": "NDLS",
+  "toCode": "BSB",
+  "passengers": [
+    { "fullName": "Aarav Sharma", "age": 27, "gender": "Male", "passengerCategory": "Adult" },
+    { "fullName": "Meera Sharma", "age": 62, "gender": "Female", "passengerCategory": "Senior Citizen" }
+  ]
+}
+
+// 201 Created Response (Excerpt)
+{
+  "success": true,
+  "message": "Booking confirmed and seats allocated safely.",
+  "booking": {
+    "bookingId": "RR-2026-482910",
+    "pnr": "5739201846",
+    "coachClass": "CC",
+    "seatNumbers": ["C1-25", "C1-26"],
+    "fareBreakdown": {
+      "baseFare": 3500,
+      "concessionDiscount": 175,
+      "reservationAndSuperfastFee": 120,
+      "gstAmount": 172,
+      "convenienceFee": 30
+    },
+    "totalFare": 3647,
+    "bookingStatus": "CONFIRMED",
+    "paymentStatus": "PAID"
+  }
+}</pre>
+
+      <h2>7.5 Atomic Seat Allocation &amp; Fare Calculation Engine</h2>
+      <p>
+        Implemented in <code>server/services/seatAllocationService.js</code>, the allocation engine guarantees that
+        concurrent requests can never oversell seats even on a standalone MongoDB instance without multi-document
+        replica-set transactions:
+      </p>
+      <ol>
+        <li><strong>Conditional Atomic Decrement:</strong> <code>Train.findOneAndUpdate</code> matches <code>_id</code>, <code>status: 'active'</code>, and <code>coaches: { $elemMatch: { coachClass, availableSeats: { $gte: passengerCount } } }</code>, atomically executing <code>$inc: { 'coaches.$.availableSeats': -passengerCount }</code>.</li>
+        <li><strong>Deterministic Seat &amp; Berth Assignment:</strong> Sleeper/AC berths cycle through <code>['LB', 'MB', 'UB', 'LB', 'MB', 'UB', 'SL', 'SU']</code> (prefixes <code>H</code>, <code>A</code>, <code>B</code>, <code>S</code>; 72 seats per coach). Chair classes (<code>CC</code>, <code>2S</code>) cycle through <code>['WS', 'MS', 'AS', 'AS', 'WS']</code>. General (<code>GN</code>) issues <code>GN-OPEN-&lt;n&gt;</code>.</li>
+        <li><strong>Compensating Rollback:</strong> If route validation or document persistence fails after seat reservation, <code>releaseSeatsAtomically()</code> restores the exact seat count.</li>
+        <li><strong>Fare, Concession &amp; Tax Rules:</strong>
+          <ul>
+            <li><em>Concessions:</em> Senior Citizen (10%), Student (10%), Child aged &le; 12 (25%), Divyangjan (25%).</li>
+            <li><em>Reservation/Superfast Fee:</em> ₹60/pax (Vande Bharat), ₹45/pax (Superfast), ₹0 (Local/GN), ₹20/pax (others).</li>
+            <li><em>GST &amp; Convenience Fee:</em> 5% GST on AC classes (<code>1A</code>, <code>2A</code>, <code>3A</code>, <code>CC</code>); portal convenience fee ₹30 (AC), ₹15 (non-AC), ₹5 (GN).</li>
+            <li><em>Cancellation Fee:</em> <code>min(totalFare, 60 * passengerCount)</code> deducted from refund.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ==================== PAGE 22: VALIDATION & ERROR HANDLING ==================== -->
+    <section>
+      <h2>7.6 Input Validation &amp; Edge-Case Guards</h2>
+      <p>
+        Both <code>server/middleware/validateMiddleware.js</code> and domain controllers enforce strict server-side
+        checks before mutating database state:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Guard / Validator</th><th>Location</th><th>Rule Enforced</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>validateRegisterInput</code></td><td><code>validateMiddleware.js</code></td><td>Name &ge; 2 chars, valid email regex, Indian mobile <code>/^[6-9]\d{9}$/</code>, password &ge; 6 chars, matching confirmPassword.</td></tr>
+          <tr><td><code>validateBookingInput</code></td><td><code>validateMiddleware.js</code></td><td>Valid trainId, valid journeyDate, coachClass in <code>['1A','2A','3A','SL','CC','2S','GN']</code>, 1–6 passengers with age 1–120 and valid gender.</td></tr>
+          <tr><td><code>parseJourneyDateBounds</code></td><td><code>bookingController.js</code></td><td>Parses <code>YYYY-MM-DD</code> in local time without mutating Date objects; rejects past dates with HTTP <code>400</code>.</td></tr>
+          <tr><td>Duplicate Booking Guard</td><td><code>bookingController.js</code></td><td>Blocks identical user + train + class + date + lead passenger within 2 minutes (HTTP <code>409</code>).</td></tr>
+          <tr><td>Route Order Check</td><td><code>bookingController.js</code></td><td>Rejects bookings where alighting stop does not follow boarding stop; releases seats if triggered.</td></tr>
+          <tr><td>Self-Suspension Guard</td><td><code>adminController.js</code></td><td>Prevents an administrator from suspending their own active account (HTTP <code>400</code>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 23-25: SECTION 8 - DATABASE DEVELOPMENT ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">08</span> Database Development</h1>
+
+      <h2>8.1 Database Setup &amp; Connection Configuration</h2>
+      <p>
+        MongoDB connectivity is encapsulated in <code>server/config/db.js</code> using Mongoose 8 ODM. The
+        <code>connectDB()</code> function enables <code>mongoose.set('strictQuery', true)</code> and configures
+        <code>serverSelectionTimeoutMS: 8000</code> against <code>process.env.MONGO_URI</code> (defaulting to
+        <code>mongodb://127.0.0.1:27017/railreserve</code>). If the database cannot be reached within 8 seconds, the
+        process logs the connection error and exits with status <code>1</code> to prevent half-initialized API boot.
+      </p>
+
+      <h2>8.2 Indexing Policies</h2>
+      <p>
+        Strategic single-field, compound, unique, and full-text indexes minimize query latency across search, PNR
+        lookup, and dashboard rendering. Additionally, <code>utils/seeder.js</code> executes <code>syncIndexes()</code>
+        across all 8 models to automatically drop obsolete indexes from earlier schema revisions.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Collection</th><th>Indexed Fields</th><th>Type</th><th>Query Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>users</code></td><td><code>email</code></td><td>Unique</td><td>Fast authentication lookup and duplicate email prevention.</td></tr>
+          <tr><td><code>users</code></td><td><code>{ role: 1, status: 1 }</code></td><td>Compound</td><td>Admin filtering of active vs. suspended customer accounts.</td></tr>
+          <tr><td><code>stations</code></td><td><code>stationCode</code></td><td>Unique</td><td>Canonical 2–6 character station code enforcement.</td></tr>
+          <tr><td><code>stations</code></td><td><code>{ stationName: 'text', city: 'text', stationCode: 'text' }</code></td><td>Text</td><td>Full-text station discovery support.</td></tr>
+          <tr><td><code>trains</code></td><td><code>trainNumber</code></td><td>Unique</td><td>O(log n) lookup by 5-digit train number.</td></tr>
+          <tr><td><code>trains</code></td><td><code>{ trainType: 1, isLocal: 1, status: 1 }</code></td><td>Compound</td><td>Category and suburban local train filtering.</td></tr>
+          <tr><td><code>trains</code></td><td><code>{ 'source.stationCode': 1, 'destination.stationCode': 1 }</code> &amp; <code>'stations.stationCode'</code></td><td>Compound / Multikey</td><td>Direct and intermediate stop route matching.</td></tr>
+          <tr><td><code>coaches</code></td><td><code>{ train: 1, coachClass: 1 }</code></td><td>Compound</td><td>Fetching coach amenities by train and class.</td></tr>
+          <tr><td><code>schedules</code></td><td><code>train</code> (Unique), <code>trainNumber</code></td><td>Unique / Single</td><td>1:1 train-to-schedule mapping and live status lookup.</td></tr>
+          <tr><td><code>bookings</code></td><td><code>bookingId</code>, <code>pnr</code></td><td>Unique</td><td>Instant public PNR enquiry and unique booking tracking.</td></tr>
+          <tr><td><code>bookings</code></td><td><code>{ userId: 1, createdAt: -1 }</code>, <code>{ trainId: 1, journeyDate: 1 }</code>, <code>bookingStatus</code></td><td>Compound / Single</td><td>Customer history sorting, duplicate checks, and admin KPI counts.</td></tr>
+          <tr><td><code>passengers</code></td><td><code>bookingId</code></td><td>Single</td><td>Bulk status updates (<code>CNF</code> &rarr; <code>CAN</code>) on cancellation.</td></tr>
+          <tr><td><code>notifications</code></td><td><code>{ userId: 1, isRead: 1, createdAt: -1 }</code></td><td>Compound</td><td>Unread badge counting and chronological alert feed.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 24-25: SCHEMAS & MODELS ==================== -->
+    <section class="page-break">
+      <h2>8.3 Schemas &amp; Models Specification</h2>
+      <p>Below are the field-level specifications and validation rules for all 8 Mongoose models in <code>server/models/</code>:</p>
+
+      <h3>1. User Model (<code>User.js</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Type</th><th>Constraints / Validation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>String</td><td>Required, trimmed, minlength 2, maxlength 80.</td></tr>
+          <tr><td><code>email</code></td><td>String</td><td>Required, unique, lowercase, trimmed, regex <code>/^\S+@\S+\.\S+$/</code>.</td></tr>
+          <tr><td><code>mobile</code></td><td>String</td><td>Required, trimmed, regex <code>/^[6-9]\d{9}$/</code> (10-digit Indian mobile).</td></tr>
+          <tr><td><code>password</code></td><td>String</td><td>Required, minlength 6, <code>select: false</code>, hashed via bcrypt pre-save hook.</td></tr>
+          <tr><td><code>role</code> / <code>status</code></td><td>String (Enum)</td><td><code>role</code>: <code>['customer', 'admin']</code>; <code>status</code>: <code>['active', 'suspended']</code>.</td></tr>
+          <tr><td><code>savedPassengers</code></td><td>[Subdocument]</td><td>Embedded <code>{ fullName, age (1–120), gender, passengerCategory }</code> (capped at 10 in controller).</td></tr>
+          <tr><td><code>resetPasswordToken</code> / <code>Expire</code></td><td>String / Date</td><td><code>select: false</code>; SHA-256 token hash and 15-minute expiry timestamp.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2. Station Model (<code>Station.js</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Type</th><th>Constraints / Validation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>stationName</code>, <code>city</code>, <code>state</code></td><td>String</td><td>Required, trimmed.</td></tr>
+          <tr><td><code>stationCode</code></td><td>String</td><td>Required, unique, uppercase, trimmed, length 2–6 chars.</td></tr>
+          <tr><td><code>zone</code> / <code>platforms</code> / <code>isSuburban</code></td><td>String / Number / Boolean</td><td>Defaults: <code>'IR'</code>, <code>4</code> (min 1), <code>false</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. Train Model (<code>Train.js</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Type</th><th>Constraints / Validation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>trainNumber</code>, <code>trainName</code></td><td>String</td><td>Required; <code>trainNumber</code> unique &amp; trimmed.</td></tr>
+          <tr><td><code>trainType</code></td><td>String (Enum)</td><td><code>['Express', 'Superfast', 'Vande Bharat', 'Passenger', 'MEMU', 'DEMU', 'Local']</code>.</td></tr>
+          <tr><td><code>source</code> / <code>destination</code></td><td>Object</td><td><code>{ station (ObjectId), stationCode, stationName, city }</code>.</td></tr>
+          <tr><td><code>stations[]</code></td><td>[TrainStopSchema]</td><td>Ordered stops: <code>stationCode, stationName, arrivalTime, departureTime, dayNumber, distanceKm, haltMinutes, platform</code>.</td></tr>
+          <tr><td><code>coaches[]</code></td><td>[TrainCoachSchema]</td><td><code>coachClass</code> (<code>1A,2A,3A,SL,CC,2S,GN</code>), <code>coachLabel</code>, <code>totalSeats</code> (&ge;1), <code>availableSeats</code> (&ge;0), <code>fare</code> (&ge;5).</td></tr>
+          <tr><td><code>departureTime</code>, <code>arrivalTime</code>, <code>durationMinutes</code>, <code>durationText</code></td><td>String / Number</td><td>Required; <code>durationMinutes</code> min 5.</td></tr>
+          <tr><td><code>runningDays</code>, <code>baseFare</code>, <code>isLocal</code>, <code>frequency</code>, <code>timeSlot</code>, <code>status</code></td><td>Mixed</td><td><code>timeSlot</code> enum: Morning/Afternoon/Evening/Night; <code>status</code>: active/inactive.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4. Coach, Schedule, Booking, Passenger &amp; Notification Models</h3>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Key Fields &amp; Validation Rules</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Coach.js</code></td><td><code>train</code> (ObjectId ref), <code>coachCode</code> (uppercase), <code>coachClass</code> (7-class enum), <code>totalSeats</code> (&ge;1), <code>availableSeats</code> (&ge;0), <code>fare</code> (&ge;5), <code>amenities[]</code>.</td></tr>
+          <tr><td><code>Schedule.js</code></td><td><code>train</code> (unique ObjectId ref), <code>trainNumber</code>, <code>runningDays[]</code>, <code>stops[]</code>, <code>liveStatus { statusLabel: ['On Time','Delayed','Arrived','Scheduled'], delayMinutes, currentStationCode, currentStationName, nextStationName, statusMessage, isSimulatedDemo }</code>.</td></tr>
+          <tr><td><code>Booking.js</code></td><td><code>bookingId</code> (unique), <code>pnr</code> (unique), <code>userId</code>, <code>trainId</code>, <code>trainSnapshot</code>, <code>fromStation</code>, <code>toStation</code>, <code>passengers[]</code> (validated 1..6 items), <code>journeyDate</code>, <code>coachClass</code>, <code>seatNumbers[]</code>, <code>fareBreakdown</code>, <code>totalFare</code> (&ge;0), <code>bookingStatus</code> (<code>CONFIRMED|CANCELLED</code>), <code>paymentStatus</code> (<code>PAID|REFUNDED|PENDING</code>), <code>cancelledAt</code>, <code>refundAmount</code>.</td></tr>
+          <tr><td><code>Passenger.js</code></td><td><code>bookingId</code>, <code>userId</code>, <code>fullName</code>, <code>age</code> (1–120), <code>gender</code> (<code>Male|Female|Other</code>), <code>passengerCategory</code>, <code>coachCode</code>, <code>seatNumber</code>, <code>berthType</code>, <code>currentStatus</code> (<code>CNF|CAN</code>).</td></tr>
+          <tr><td><code>Notification.js</code></td><td><code>userId</code>, <code>title</code>, <code>message</code>, <code>type</code> (<code>BOOKING|CANCELLATION|SYSTEM|ALERT</code>), <code>isRead</code> (Boolean, default <code>false</code>), <code>relatedBookingId</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 26-27: SECTION 9 - FRONT-END DEVELOPMENT ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">09</span> Front-End Development</h1>
+
+      <h2>9.1 Component Hierarchy &amp; Layout Structure</h2>
+      <p>
+        The frontend is organized around a single shell layout (<code>MainLayout</code>) inside <code>App.jsx</code>,
+        providing consistent branding, sticky desktop navigation, a mobile bottom tab bar, and toast feedback across all
+        15 pages.
+      </p>
+
+      <div class="diagram-box avoid-break">
+        <svg viewBox="0 0 740 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="275" y="10" width="190" height="32" rx="6" fill="#0b1d3a" />
+          <text x="370" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">App (AuthProvider + Toaster)</text>
+
+          <line x1="370" y1="42" x2="370" y2="62" stroke="#334155" stroke-width="1.5" />
+          <rect x="285" y="62" width="170" height="30" rx="6" fill="#154bb3" />
+          <text x="370" y="81" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">MainLayout</text>
+
+          <line x1="370" y1="92" x2="370" y2="110" stroke="#334155" stroke-width="1.5" />
+          <line x1="90" y1="110" x2="650" y2="110" stroke="#334155" stroke-width="1.5" />
+
+          <line x1="90" y1="110" x2="90" y2="126" stroke="#334155" stroke-width="1.5" />
+          <rect x="20" y="126" width="140" height="40" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="90" y="144" text-anchor="middle" font-size="9.5" font-weight="bold">Navbar</text>
+          <text x="90" y="158" text-anchor="middle" font-size="8" fill="#475569">Desktop + Mobile Drawer</text>
+
+          <line x1="275" y1="110" x2="275" y2="126" stroke="#334155" stroke-width="1.5" />
+          <rect x="180" y="126" width="190" height="40" rx="6" fill="#fff7ed" stroke="#ea580c" />
+          <text x="275" y="144" text-anchor="middle" font-size="9.5" font-weight="bold">Route Outlet (15 Pages)</text>
+          <text x="275" y="158" text-anchor="middle" font-size="8" fill="#9a3412">Public + ProtectedRoute Guards</text>
+
+          <line x1="465" y1="110" x2="465" y2="126" stroke="#334155" stroke-width="1.5" />
+          <rect x="390" y="126" width="150" height="40" rx="6" fill="#eff6ff" stroke="#154bb3" />
+          <text x="465" y="144" text-anchor="middle" font-size="9.5" font-weight="bold">Footer</text>
+          <text x="465" y="158" text-anchor="middle" font-size="8" fill="#475569">Services + Disclaimer</text>
+
+          <line x1="650" y1="110" x2="650" y2="126" stroke="#334155" stroke-width="1.5" />
+          <rect x="560" y="126" width="160" height="40" rx="6" fill="#ecfdf5" stroke="#059669" />
+          <text x="640" y="144" text-anchor="middle" font-size="9.5" font-weight="bold">MobileBottomNav</text>
+          <text x="640" y="158" text-anchor="middle" font-size="8" fill="#065f46">5 Quick Tabs (&lt; lg)</text>
+        </svg>
+        <div class="diagram-caption">Figure 9.1: Top-Level React Component Hierarchy</div>
+      </div>
+
+      <h3>State Management Strategy</h3>
+      <ul>
+        <li><strong>Global Authentication State (<code>AuthContext</code>):</strong> Persists <code>railreserve_token</code> and <code>railreserve_user</code> in <code>localStorage</code>, automatically validates the token via <code>GET /api/auth/profile</code> on mount, and exposes <code>isAuthenticated</code> and <code>isAdmin</code> booleans.</li>
+        <li><strong>URL-Driven Search State:</strong> <code>TrainSearchPage</code>, <code>LocalTrainsPage</code>, <code>PnrStatusPage</code>, and <code>LiveStatusPage</code> synchronize inputs with React Router <code>useSearchParams</code> so bookmarked URLs and quick-route cards load pre-filtered results directly.</li>
+        <li><strong>Local Component State &amp; Debouncing:</strong> Station autocomplete uses a 150ms debounce; search and schedule filters use a 200ms debounce to avoid redundant API calls while typing.</li>
+      </ul>
+
+      <h2>9.2 API Integration &amp; Client-Side Routes</h2>
+      <p>
+        All network communication flows through <code>client/src/services/api.js</code>, configured with
+        <code>baseURL: import.meta.env.VITE_API_URL || '/api'</code> and a 15-second timeout. Its request interceptor
+        injects the Bearer JWT automatically, while its response interceptor clears stale tokens on unexpected
+        <code>401</code> responses (explicitly skipping <code>/auth/login</code> and <code>/auth/change-password</code>
+        so invalid password attempts do not log out an active session).
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Route Path</th><th>Component</th><th>Access Level</th><th>Primary API Calls</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/</code></td><td><code>HomePage</code></td><td>Public</td><td><code>GET /api/stations</code></td></tr>
+          <tr><td><code>/search</code></td><td><code>TrainSearchPage</code></td><td>Public</td><td><code>POST /api/trains/search</code></td></tr>
+          <tr><td><code>/trains/:id</code></td><td><code>TrainDetailsPage</code></td><td>Public</td><td><code>GET /api/trains/:id</code></td></tr>
+          <tr><td><code>/schedules</code></td><td><code>TrainSchedulePage</code></td><td>Public</td><td><code>GET /api/trains</code></td></tr>
+          <tr><td><code>/local-trains</code></td><td><code>LocalTrainsPage</code></td><td>Public</td><td><code>GET /api/trains/local</code></td></tr>
+          <tr><td><code>/pnr-status</code></td><td><code>PnrStatusPage</code></td><td>Public</td><td><code>GET /api/bookings/pnr/:pnr</code></td></tr>
+          <tr><td><code>/live-status</code></td><td><code>LiveStatusPage</code></td><td>Public</td><td><code>GET /api/trains/live/:trainNumber</code></td></tr>
+          <tr><td><code>/login</code>, <code>/register</code>, <code>/forgot-password</code></td><td>Auth Pages</td><td>Public</td><td><code>POST /api/auth/*</code></td></tr>
+          <tr><td><code>/book/:trainId</code></td><td><code>BookingPage</code></td><td>Protected</td><td><code>GET /api/trains/:id</code>, <code>POST /api/bookings</code></td></tr>
+          <tr><td><code>/tickets/:id</code></td><td><code>TicketViewPage</code></td><td>Protected</td><td><code>GET /api/bookings/:id</code>, <code>PUT /api/bookings/:id/cancel</code></td></tr>
+          <tr><td><code>/dashboard</code></td><td><code>CustomerDashboardPage</code></td><td>Protected</td><td><code>GET /api/bookings/my-bookings</code>, <code>/api/notifications</code>, <code>/api/auth/*</code></td></tr>
+          <tr><td><code>/admin</code></td><td><code>AdminDashboardPage</code></td><td>Admin Role</td><td><code>/api/admin/*</code>, <code>/api/trains</code>, <code>/api/stations</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 28-29: SECTION 10 - SCREENSHOTS & DEMO ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">10</span> Screenshots &amp; Demo</h1>
+
+      <h2>10.1 Application Screens &amp; Interface Walkthrough</h2>
+      <p>
+        The key user interfaces implemented in RailReserve are documented below. When submitting printed or PDF
+        reports after running the app locally, capture browser screenshots of each route and insert them into the
+        designated preview boxes below.
+      </p>
+
+      <div class="screen-card avoid-break">
+        <strong>1. Home Portal &amp; Quick Search (<code>http://localhost:5173/</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Features the navy-blue hero gradient, Station Autocomplete From/To inputs with Swap toggle, Journey Date picker, Category pills, Featured Service cards, Popular Corridors, Vande Bharat Spotlight, and Suburban Local shortcuts.</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of HomePage (<code>/</code>) Here ]</div>
+      </div>
+
+      <div class="screen-card avoid-break">
+        <strong>2. Train Search &amp; Multi-Criteria Filtering (<code>/search</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Displays matching trains with category badges, 7-day running indicators, departure/arrival timeline strip, class-wise seat availability pills (<code>1A</code>, <code>2A</code>, <code>3A</code>, <code>SL</code>, <code>CC</code>, <code>2S</code>, <code>GN</code>), and sidebar refinement controls.</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of TrainSearchPage (<code>/search</code>) Here ]</div>
+      </div>
+
+      <div class="screen-card avoid-break">
+        <strong>3. 3-Step Booking Wizard &amp; Fare Breakdown (<code>/book/:trainId</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Allows boarding/alighting station selection along the route, coach class selection, adding 1–6 passengers, 1-click fill from Saved Passengers, and live sticky Fare Breakdown (concessions + 5% AC GST).</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of BookingPage (<code>/book/:trainId</code>) Here ]</div>
+      </div>
+
+      <div class="screen-card avoid-break">
+        <strong>4. Printable Electronic Reservation Slip (<code>/tickets/:id</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Renders official-style PNR slip with QR verification badge, coach/seat/berth allocations, fare summary, Print/Save PDF button (<code>@media print</code> strips header/footer/buttons), and Cancel Ticket control.</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of TicketViewPage (<code>/tickets/:id</code>) Here ]</div>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <div class="screen-card avoid-break">
+        <strong>5. PNR Status &amp; Simulated Live Running Status (<code>/pnr-status</code> &amp; <code>/live-status</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Public enquiry pages featuring sample PNR chips (<code>4521897630</code>, <code>8934120567</code>, <code>6120943811</code>), passenger current status table, and vertical station-by-station progress timeline highlighting current train position.</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of PnrStatusPage &amp; LiveStatusPage Here ]</div>
+      </div>
+
+      <div class="screen-card avoid-break">
+        <strong>6. Suburban Local, MEMU &amp; DEMU Timetable (<code>/local-trains</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Chronological commuter schedule with Time-of-Day pills, quick Mumbai/Chennai/Delhi corridor chips, Next Available Train highlight, and expandable station-to-station stop strips.</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of LocalTrainsPage (<code>/local-trains</code>) Here ]</div>
+      </div>
+
+      <div class="screen-card avoid-break">
+        <strong>7. Customer Dashboard &amp; Administrator Analytics Portal (<code>/dashboard</code> &amp; <code>/admin</code>)</strong>
+        <p style="font-size:9pt; margin:4px 0;">Customer view organizes Upcoming, All, History, Cancelled, Saved Passengers, Notifications, and Profile Settings. Admin view presents 6 KPI cards, SVG charts (Fleet Distribution, Confirmation Split, Daily Revenue), Train/Station CRUD, Schedule delay toggles, and Occupancy Utilization reports.</p>
+        <div class="screen-slot">[ Capture &amp; Attach Screenshot of AdminDashboardPage &amp; CustomerDashboardPage Here ]</div>
+      </div>
+
+      <h2>10.2 Demo Links &amp; Walkthrough Guide</h2>
+      <table>
+        <thead>
+          <tr><th>Resource</th><th>Local URL / Reference</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Frontend Application</strong></td><td><code>http://localhost:5173</code></td><td>Start via <code>cd c:\RR\client; npm run dev</code></td></tr>
+          <tr><td><strong>Backend API Health</strong></td><td><code>http://localhost:5000/api/health</code></td><td>Start via <code>cd c:\RR\server; npm run dev</code></td></tr>
+          <tr><td><strong>Hosted Demo / Video Link</strong></td><td><code>[Insert Deployed URL / Google Drive / Loom Video Link]</code></td><td>Record a 3–5 minute walkthrough: Search &rarr; Book &rarr; Print E-Ticket &rarr; PNR Check &rarr; Admin CRUD.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>10.3 Seeded Indian Railways Fleet Summary (34 Trains)</h2>
+      <p>The database seeder (<code>server/utils/seeder.js</code>) populates 48 stations and 34 trains across all 7 categories:</p>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Count</th><th>Representative Seeded Train Numbers &amp; Corridors</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vande Bharat</strong></td><td>4</td><td><code>22436</code> (NDLS–BSB), <code>20901</code> (MMCT–GNC), <code>20607</code> (MAS–MYS), <code>20171</code> (BPL–NDLS)</td></tr>
+          <tr><td><strong>Superfast</strong></td><td>12</td><td><code>12952</code> (Mumbai Rajdhani), <code>12302</code> (Howrah Rajdhani), <code>12002</code> (Bhopal Shatabdi), <code>12627</code> (Karnataka SF), <code>12004</code> (Lucknow Swarna Shatabdi), <code>12309</code> (Patna Tejas Rajdhani), <code>12259</code> (Sealdah Duronto), <code>12903</code> (Golden Temple Mail), <code>12723</code> (Telangana SF), <code>12839</code> (Howrah–Chennai Mail), <code>12955</code> (Mumbai–Jaipur SF), <code>12005</code> (Chandigarh Shatabdi)</td></tr>
+          <tr><td><strong>Express</strong></td><td>6</td><td><code>11013</code> (LTT–Coimbatore), <code>12124</code> (Deccan Queen), <code>12625</code> (Kerala Express), <code>12657</code> (Chennai–Bengaluru Mail), <code>12801</code> (Purushottam Express), <code>12915</code> (Ashram Express)</td></tr>
+          <tr><td><strong>Passenger</strong></td><td>2</td><td><code>51153</code> (CSMT–Pune Passenger), <code>54251</code> (Lucknow–Prayagraj Sangam Passenger)</td></tr>
+          <tr><td><strong>MEMU</strong></td><td>3</td><td><code>64101</code> (NDLS–Aligarh), <code>66011</code> (MAS–Arakkonam), <code>64581</code> (Varanasi–DDU–Patna)</td></tr>
+          <tr><td><strong>DEMU</strong></td><td>2</td><td><code>74001</code> (NDLS–Ghaziabad), <code>74645</code> (Chandigarh–Amritsar)</td></tr>
+          <tr><td><strong>Local (EMU)</strong></td><td>5</td><td><code>90011</code> (CCG–BVI), <code>90205</code> (CSMT–KYN), <code>90418</code> (VR–CCG), <code>95012</code> (MSB–TBM), <code>43015</code> (MSB–AJJ)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 30: SECTION 11 - FUTURE ENHANCEMENTS ==================== -->
+    <section class="page-break">
+      <h1 class="section-title"><span class="sec-num">11</span> Future Enhancements</h1>
+
+      <p>
+        While RailReserve already implements a full-featured academic railway reservation and operations lifecycle, the
+        following engineering enhancements are planned to evolve the platform toward production-grade railway scale:
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>#</th><th>Enhancement Area</th><th>Technical Implementation Plan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>Date-Segmented Coach Inventory</strong></td>
+            <td>Transition seat counters from train-level <code>Train.coaches[]</code> to a dedicated <code>JourneyInventory(trainId, journeyDate, coachClass)</code> collection so seat availability is tracked independently for every calendar departure date.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>RAC &amp; Waitlist Auto-Promotion Queue</strong></td>
+            <td>When <code>availableSeats</code> reaches <code>0</code>, allow booking into <code>RAC</code> or <code>WL</code> queues and automatically promote the oldest waitlisted passenger to <code>CNF</code> via MongoDB atomic triggers whenever an earlier booking is cancelled.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>Live Payment Gateway Integration</strong></td>
+            <td>Integrate Razorpay or Stripe Checkout in sandbox/live mode with webhook signature verification, transitioning bookings from <code>PENDING</code> to <code>PAID</code> and automating partial cancellation refunds.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>Real-Time WebSocket Train Telemetry</strong></td>
+            <td>Replace polling on <code>/live-status</code> with Socket.io or Server-Sent Events (SSE) so Admin delay updates or automated GPS simulator ticks push live station progress instantaneously to connected passenger browsers.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>Email &amp; SMS Alert Delivery</strong></td>
+            <td>Connect Nodemailer (SMTP) and Twilio/MSG91 to dispatch real password-reset links, PDF e-ticket attachments, and PNR/delay SMS notifications alongside in-app alerts.</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>Cryptographic QR Ticket Verification</strong></td>
+            <td>Embed a signed JSON payload QR code on <code>TicketViewPage</code> (via <code>qrcode.react</code>) and provide a Train Ticket Examiner (TTE) scanner route to verify passenger authenticity offline/online.</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td><strong>Automated Test Suite &amp; CI/CD</strong></td>
+            <td>Add Jest + Supertest integration tests (testing concurrent seat booking race conditions) and Playwright end-to-end UI tests executed automatically on GitHub Actions.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>11.1 Conclusion</h2>
+      <p>
+        <strong>RailReserve</strong> demonstrates how modern full-stack JavaScript technologies (MongoDB, Express.js,
+        React 18, and Node.js) can deliver a responsive, secure, and concurrency-safe railway ticketing and operations
+        platform. Through atomic seat reservation, multi-category train coverage across 48 Indian Railways stations and
+        34 trains, role-based administration, and clean MVC separation, the project satisfies both functional usability
+        and core backend systems engineering principles.
+      </p>
+
+      <div class="callout" style="margin-top: 18px; text-align: center;">
+        <strong>End of RailReserve Project Documentation</strong><br />
+        Academic MERN Stack Project &bull; Connecting Journeys, Simplifying Travel
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
